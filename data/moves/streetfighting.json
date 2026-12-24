@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "style_id": "streetfighting",
+  "moves": [
+    {
+      "num_id": 101,
+      "input": "5L",
+      "name": "Quick Knuckle",
+      "height": "high",
+      "cancel_tier": 1,
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 48000,
+      "guard_damage": 9000,
+      "hit_adv": 4,
+      "block_adv": 1,
+      "hitstun": 14,
+      "blockstun": 11,
+      "properties": [
+        "chain_5l_once",
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 102,
+      "input": "2L",
+      "name": "Shin Tap",
+      "height": "low",
+      "cancel_tier": 1,
+      "startup": 6,
+      "active": 3,
+      "recovery": 8,
+      "damage": 42000,
+      "guard_damage": 7000,
+      "hit_adv": 3,
+      "block_adv": -1,
+      "hitstun": 13,
+      "blockstun": 9,
+      "properties": [
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 103,
+      "input": "6L",
+      "name": "Stepping Forearm",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 9,
+      "active": 3,
+      "recovery": 11,
+      "damage": 72000,
+      "guard_damage": 15000,
+      "hit_adv": 3,
+      "block_adv": -2,
+      "hitstun": 16,
+      "blockstun": 11,
+      "properties": [
+        "advancing"
+      ]
+    },
+    {
+      "num_id": 104,
+      "input": "5K",
+      "name": "Boot Push",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 9,
+      "active": 4,
+      "recovery": 13,
+      "damage": 78000,
+      "guard_damage": 16000,
+      "hit_adv": 2,
+      "block_adv": -3,
+      "hitstun": 18,
+      "blockstun": 13,
+      "properties": [
+        "heavy_pushback"
+      ]
+    },
+    {
+      "num_id": 105,
+      "input": "2K",
+      "name": "Heel Stomp",
+      "height": "low",
+      "cancel_tier": 2,
+      "startup": 9,
+      "active": 3,
+      "recovery": 14,
+      "damage": 74000,
+      "guard_damage": 15000,
+      "hit_adv": 2,
+      "block_adv": -4,
+      "hitstun": 18,
+      "blockstun": 12,
+      "properties": [
+        "cancel_on_block"
+      ]
+    },
+    {
+      "num_id": 106,
+      "input": "5H",
+      "name": "Iron Haymaker",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 11,
+      "active": 4,
+      "recovery": 17,
+      "damage": 115000,
+      "guard_damage": 24000,
+      "hit_adv": 1,
+      "block_adv": -7,
+      "hitstun": 21,
+      "blockstun": 13,
+      "properties": [
+        "armor_5_13",
+        "cancel_on_block"
+      ]
+    },
+    {
+      "num_id": 107,
+      "input": "2H",
+      "name": "Rising Uppercut",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 10,
+      "active": 4,
+      "recovery": 20,
+      "damage": 100000,
+      "guard_damage": 18000,
+      "hit_adv": "launch",
+      "block_adv": -11,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "anti_air",
+        "launch"
+      ]
+    },
+    {
+      "num_id": 108,
+      "input": "6H",
+      "name": "Hammerfist Drop",
+      "height": "overhead",
+      "cancel_tier": 3,
+      "startup": 21,
+      "active": 4,
+      "recovery": 15,
+      "damage": 108000,
+      "guard_damage": 22000,
+      "hit_adv": 4,
+      "block_adv": -4,
+      "hitstun": 22,
+      "blockstun": 14,
+      "properties": [
+        "overhead"
+      ]
+    },
+    {
+      "num_id": 109,
+      "input": "5G",
+      "name": "Collar Slam",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 6,
+      "active": 3,
+      "recovery": 24,
+      "damage": 120000,
+      "guard_damage": 0,
+      "hit_adv": "kd",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 26,
+      "properties": [
+        "throw",
+        "hard_kd"
+      ]
+    },
+    {
+      "num_id": 110,
+      "input": "6G",
+      "name": "Wall Headbutt",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 8,
+      "active": 3,
+      "recovery": 25,
+      "damage": 80000,
+      "guard_damage": 0,
+      "hit_adv": "splat",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 27,
+      "properties": [
+        "throw",
+        "wall_whip"
+      ]
+    },
+    {
+      "num_id": 111,
+      "input": "4G",
+      "name": "Brace & Shove",
+      "height": "parry",
+      "cancel_tier": 0,
+      "startup": 4,
+      "active": 11,
+      "recovery": 24,
+      "damage": 25000,
+      "guard_damage": 12000,
+      "hit_adv": 14,
+      "block_adv": 0,
+      "hitstun": 48,
+      "blockstun": 34,
+      "properties": [
+        "parry_high_mid"
+      ]
+    },
+    {
+      "num_id": 112,
+      "input": "2G_A",
+      "name": "Concrete Haymaker",
+      "height": "mid",
+      "cancel_tier": 4,
+      "startup": 14,
+      "active": 4,
+      "recovery": 22,
+      "damage": 135000,
+      "guard_damage": 30000,
+      "hit_adv": "splat",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 15,
+      "properties": [
+        "special_a",
+        "armor_5_13",
+        "wall_splat"
+      ]
+    },
+    {
+      "num_id": 113,
+      "input": "2G_B",
+      "name": "Gutter Rush",
+      "height": "mid",
+      "cancel_tier": 4,
+      "startup": 11,
+      "active": 6,
+      "recovery": 21,
+      "damage": 130000,
+      "guard_damage": 26000,
+      "hit_adv": "kd",
+      "block_adv": -9,
+      "hitstun": 0,
+      "blockstun": 17,
+      "properties": [
+        "special_b",
+        "unlock_lv_6",
+        "style_xp_500"
+      ],
+      "multi_hit_active": [
+        3,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "style_id": "martial_arts",
+  "moves": [
+    {
+      "num_id": 501,
+      "input": "5L",
+      "name": "Straight Palm",
+      "height": "high",
+      "cancel_tier": 1,
+      "startup": 4,
+      "active": 3,
+      "recovery": 7,
+      "damage": 40000,
+      "guard_damage": 7000,
+      "hit_adv": 5,
+      "block_adv": 2,
+      "hitstun": 14,
+      "blockstun": 11,
+      "properties": [
+        "chain_5l_once",
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 502,
+      "input": "2L",
+      "name": "Low Toe Snap",
+      "height": "low",
+      "cancel_tier": 1,
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 36000,
+      "guard_damage": 6000,
+      "hit_adv": 3,
+      "block_adv": -1,
+      "hitstun": 13,
+      "blockstun": 9,
+      "properties": [
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 503,
+      "input": "6L",
+      "name": "Twin Palm Thrust",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 8,
+      "active": 4,
+      "recovery": 12,
+      "damage": 72000,
+      "guard_damage": 14000,
+      "hit_adv": 3,
+      "block_adv": -2,
+      "hitstun": 18,
+      "blockstun": 13,
+      "properties": [
+        "multi_hit"
+      ],
+      "multi_hit_active": [
+        2,
+        2
+      ]
+    },
+    {
+      "num_id": 504,
+      "input": "5K",
+      "name": "Side Snap Kick",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 7,
+      "active": 3,
+      "recovery": 12,
+      "damage": 72000,
+      "guard_damage": 13000,
+      "hit_adv": 3,
+      "block_adv": -2,
+      "hitstun": 17,
+      "blockstun": 12,
+      "properties": [
+        "fast_poke"
+      ]
+    },
+    {
+      "num_id": 505,
+      "input": "2K",
+      "name": "Iron Broom Sweep",
+      "height": "low",
+      "cancel_tier": 2,
+      "startup": 9,
+      "active": 4,
+      "recovery": 17,
+      "damage": 80000,
+      "guard_damage": 12000,
+      "hit_adv": "kd",
+      "block_adv": -8,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "hard_kd",
+        "no_block_cancel"
+      ]
+    },
+    {
+      "num_id": 506,
+      "input": "5H",
+      "name": "Spinning Backfist",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 10,
+      "active": 4,
+      "recovery": 16,
+      "damage": 102000,
+      "guard_damage": 18000,
+      "hit_adv": 3,
+      "block_adv": -5,
+      "hitstun": 22,
+      "blockstun": 14,
+      "properties": [
+        "advancing",
+        "counter_crumble"
+      ]
+    },
+    {
+      "num_id": 507,
+      "input": "2H",
+      "name": "Crescent Upper Kick",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 8,
+      "active": 4,
+      "recovery": 19,
+      "damage": 92000,
+      "guard_damage": 14000,
+      "hit_adv": "launch",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "anti_air",
+        "jump_cancel_on_hit"
+      ]
+    },
+    {
+      "num_id": 508,
+      "input": "6H",
+      "name": "Crescent Heel Drop",
+      "height": "overhead",
+      "cancel_tier": 3,
+      "startup": 20,
+      "active": 4,
+      "recovery": 14,
+      "damage": 96000,
+      "guard_damage": 18000,
+      "hit_adv": 4,
+      "block_adv": -4,
+      "hitstun": 21,
+      "blockstun": 13,
+      "properties": [
+        "overhead"
+      ]
+    },
+    {
+      "num_id": 509,
+      "input": "5G",
+      "name": "Wrist-Lock Reap",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 6,
+      "active": 3,
+      "recovery": 23,
+      "damage": 110000,
+      "guard_damage": 0,
+      "hit_adv": "kd",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 25,
+      "properties": [
+        "throw",
+        "side_switch"
+      ]
+    },
+    {
+      "num_id": 510,
+      "input": "6G",
+      "name": "Shoulder Throw",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 8,
+      "active": 3,
+      "recovery": 24,
+      "damage": 70000,
+      "guard_damage": 0,
+      "hit_adv": "splat",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 26,
+      "properties": [
+        "throw",
+        "wall_whip"
+      ]
+    },
+    {
+      "num_id": 511,
+      "input": "4G",
+      "name": "Deflecting Stance",
+      "height": "parry",
+      "cancel_tier": 0,
+      "startup": 2,
+      "active": 14,
+      "recovery": 22,
+      "damage": 40000,
+      "guard_damage": 12000,
+      "hit_adv": 14,
+      "block_adv": 0,
+      "hitstun": 49,
+      "blockstun": 35,
+      "properties": [
+        "parry_high_mid_ovh"
+      ]
+    },
+    {
+      "num_id": 512,
+      "input": "2G_A",
+      "name": "Piercing Palm Rush",
+      "height": "mid",
+      "cancel_tier": 4,
+      "startup": 9,
+      "active": 6,
+      "recovery": 19,
+      "damage": 115000,
+      "guard_damage": 20000,
+      "hit_adv": "splat",
+      "block_adv": -8,
+      "hitstun": 0,
+      "blockstun": 16,
+      "properties": [
+        "special_a",
+        "wall_splat"
+      ],
+      "multi_hit_active": [
+        3,
+        3
+      ]
+    },
+    {
+      "num_id": 513,
+      "input": "2G_B",
+      "name": "Hurricane Kick",
+      "height": "high_mid",
+      "cancel_tier": 4,
+      "startup": 10,
+      "active": 9,
+      "recovery": 21,
+      "damage": 130000,
+      "guard_damage": 22000,
+      "hit_adv": "kd",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 19,
+      "properties": [
+        "special_b",
+        "unlock_lv_9",
+        "style_xp_500"
+      ],
+      "multi_hit_active": [
+        3,
+        3,
+        3
+      ]
+    }
+  ]
+}

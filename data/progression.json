@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "max_level": 30,
+  "max_stat_points": 30,
+  "max_points_per_stat": 10,
+  "style_special_b_style_xp": 500,
+  "daily_xp_limiter": {
+    "lan_win_base": 70,
+    "lan_loss_base": 45,
+    "lan_perf_bonus_max": 25,
+    "prime_xp_cap": 400,
+    "hard_daily_xp_cap": 600,
+    "fatigue_rate_permille": 500,
+    "weekend_rest_bank_max": 200,
+    "cpu_daily_xp_cap": 150,
+    "cpu_payouts": {
+      "rookie": {
+        "win": 10,
+        "loss": 5
+      },
+      "street": {
+        "win": 18,
+        "loss": 10
+      },
+      "bruiser": {
+        "win": 26,
+        "loss": 14
+      },
+      "ledger": {
+        "win": 35,
+        "loss": 18
+      }
+    },
+    "premade_icon_rate_permille": 800,
+    "repeat_opp_decay": [
+      {
+        "max_bout": 8,
+        "rate_permille": 1000
+      },
+      {
+        "max_bout": 16,
+        "rate_permille": 750
+      },
+      {
+        "max_bout": 9999,
+        "rate_permille": 500
+      }
+    ],
+    "min_valid_bout_sec": 20,
+    "clock_rollback_grace_sec": 3600
+  },
+  "levels": [
+    {
+      "level": 1,
+      "xp_to_next": 250,
+      "cumulative_xp": 0,
+      "stat_point_cap": 2,
+      "style_slots_unlocked": 1,
+      "perk_slots_unlocked": 0
+    },
+    {
+      "level": 2,
+      "xp_to_next": 350,
+      "cumulative_xp": 250,
+      "stat_point_cap": 4,
+      "style_slots_unlocked": 1,
+      "perk_slots_unlocked": 0
+    },
+    {
+      "level": 3,
+      "xp_to_next": 450,
+      "cumulative_xp": 600,
+      "stat_point_cap": 6,
+      "style_slots_unlocked": 1,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 4,
+      "xp_to_next": 550,
+      "cumulative_xp": 1050,
+      "stat_point_cap": 8,
+      "style_slots_unlocked": 1,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 5,
+      "xp_to_next": 650,
+      "cumulative_xp": 1600,
+      "stat_point_cap": 10,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 6,
+      "xp_to_next": 750,
+      "cumulative_xp": 2250,
+      "stat_point_cap": 12,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 7,
+      "xp_to_next": 850,
+      "cumulative_xp": 3000,
+      "stat_point_cap": 14,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 8,
+      "xp_to_next": 950,
+      "cumulative_xp": 3850,
+      "stat_point_cap": 16,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 1
+    },
+    {
+      "level": 9,
+      "xp_to_next": 1050,
+      "cumulative_xp": 4800,
+      "stat_point_cap": 18,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 10,
+      "xp_to_next": 1100,
+      "cumulative_xp": 5850,
+      "stat_point_cap": 20,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 11,
+      "xp_to_next": 1150,
+      "cumulative_xp": 6950,
+      "stat_point_cap": 22,
+      "style_slots_unlocked": 2,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 12,
+      "xp_to_next": 1250,
+      "cumulative_xp": 8100,
+      "stat_point_cap": 24,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 13,
+      "xp_to_next": 1300,
+      "cumulative_xp": 9350,
+      "stat_point_cap": 26,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 14,
+      "xp_to_next": 1350,
+      "cumulative_xp": 10650,
+      "stat_point_cap": 28,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 15,
+      "xp_to_next": 1500,
+      "cumulative_xp": 12000,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 16,
+      "xp_to_next": 1600,
+      "cumulative_xp": 13500,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 17,
+      "xp_to_next": 1700,
+      "cumulative_xp": 15100,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 18,
+      "xp_to_next": 1800,
+      "cumulative_xp": 16800,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 19,
+      "xp_to_next": 1900,
+      "cumulative_xp": 18600,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 20,
+      "xp_to_next": 2000,
+      "cumulative_xp": 20500,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 21,
+      "xp_to_next": 2100,
+      "cumulative_xp": 22500,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 22,
+      "xp_to_next": 2200,
+      "cumulative_xp": 24600,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 23,
+      "xp_to_next": 2300,
+      "cumulative_xp": 26800,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 24,
+      "xp_to_next": 2400,
+      "cumulative_xp": 29100,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 25,
+      "xp_to_next": 2500,
+      "cumulative_xp": 31500,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 26,
+      "xp_to_next": 2600,
+      "cumulative_xp": 34000,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 27,
+      "xp_to_next": 2700,
+      "cumulative_xp": 36600,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 28,
+      "xp_to_next": 2800,
+      "cumulative_xp": 39300,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 29,
+      "xp_to_next": 2900,
+      "cumulative_xp": 42100,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    },
+    {
+      "level": 30,
+      "xp_to_next": 0,
+      "cumulative_xp": 45000,
+      "stat_point_cap": 30,
+      "style_slots_unlocked": 3,
+      "perk_slots_unlocked": 2
+    }
+  ]
+}

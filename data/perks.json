@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "clamps": {
+    "max_hp_permille": [
+      820,
+      1200
+    ],
+    "strike_damage_permille": [
+      820,
+      1200
+    ],
+    "move_speed_permille": [
+      850,
+      1180
+    ],
+    "guard_drain_taken_permille": [
+      780,
+      1200
+    ],
+    "backdash_invuln_frames": [
+      4,
+      9
+    ],
+    "throw_tech_frames": [
+      12,
+      18
+    ]
+  },
+  "perks": [
+    {
+      "id": "concrete_knuckles",
+      "name": "CONCRETE KNUCKLES",
+      "category": "offense",
+      "unlock_level": 3,
+      "upside_text": "+12% Guard Gauge damage dealt",
+      "downside_text": "-6% walk speed",
+      "mods": {
+        "guard_dmg_delta": 120,
+        "move_speed_delta": -60
+      }
+    },
+    {
+      "id": "heavy_hands",
+      "name": "HEAVY HANDS",
+      "category": "offense",
+      "unlock_level": 3,
+      "upside_text": "+9% Strike (L, H, K) damage",
+      "downside_text": "-8% Hype gain",
+      "mods": {
+        "strike_dmg_delta": 90,
+        "hype_gain_delta": -80
+      }
+    },
+    {
+      "id": "chain_burner",
+      "name": "CHAIN BURNER",
+      "category": "offense",
+      "unlock_level": 9,
+      "upside_text": "Combo scaling floor 30% -> 40%",
+      "downside_text": "-7% Max Guard Gauge",
+      "mods": {
+        "combo_floor_override": 400,
+        "max_guard_delta": -70
+      }
+    },
+    {
+      "id": "cage_rat",
+      "name": "CAGE RAT",
+      "category": "wall_grapple",
+      "unlock_level": 3,
+      "upside_text": "+15% Wall Splat combo damage",
+      "downside_text": "-10% open-floor 5G throw damage",
+      "mods": {
+        "wall_splat_dmg_delta": 150,
+        "open_throw_dmg_delta": -100
+      }
+    },
+    {
+      "id": "anchor_grip",
+      "name": "ANCHOR GRIP",
+      "category": "wall_grapple",
+      "unlock_level": 6,
+      "upside_text": "+12% 5G Throw and 6G Wall Whip damage",
+      "downside_text": "-8% Dash and Backdash distance",
+      "mods": {
+        "throw_dmg_delta": 120,
+        "dash_dist_delta": -80
+      }
+    },
+    {
+      "id": "iron_collar",
+      "name": "IRON COLLAR",
+      "category": "wall_grapple",
+      "unlock_level": 11,
+      "upside_text": "+3f incoming Throw Tech window (14f -> 17f)",
+      "downside_text": "-8% outgoing 6G shove distance",
+      "mods": {
+        "throw_tech_frames_delta": 3,
+        "shove_dist_delta": -80
+      }
+    },
+    {
+      "id": "slippery_footwork",
+      "name": "SLIPPERY FOOTWORK",
+      "category": "defense",
+      "unlock_level": 3,
+      "upside_text": "+2f Backdash invulnerability (6f -> 8f)",
+      "downside_text": "-8% Max HP",
+      "mods": {
+        "backdash_invuln_delta": 2,
+        "max_hp_delta": -80
+      }
+    },
+    {
+      "id": "steel_forearms",
+      "name": "STEEL FOREARMS",
+      "category": "defense",
+      "unlock_level": 7,
+      "upside_text": "-14% Guard Gauge drain taken on block",
+      "downside_text": "-7% Strike (L, H, K) damage",
+      "mods": {
+        "guard_drain_taken_delta": -140,
+        "strike_dmg_delta": -70
+      }
+    },
+    {
+      "id": "thick_skin",
+      "name": "THICK SKIN",
+      "category": "defense",
+      "unlock_level": 13,
+      "upside_text": "+9% Max HP",
+      "downside_text": "-10% Hype gain and -1f Backdash invuln",
+      "mods": {
+        "max_hp_delta": 90,
+        "hype_gain_delta": -100,
+        "backdash_invuln_delta": -1
+      }
+    },
+    {
+      "id": "crowd_pleaser",
+      "name": "CROWD PLEASER",
+      "category": "meter",
+      "unlock_level": 4,
+      "upside_text": "+18% Hype from Wall Splats, 4G Reversals, Crowd Shoves",
+      "downside_text": "-8% Max HP",
+      "mods": {
+        "highlight_hype_delta": 180,
+        "max_hp_delta": -80
+      }
+    },
+    {
+      "id": "counter_vulture",
+      "name": "COUNTER VULTURE",
+      "category": "meter",
+      "unlock_level": 10,
+      "upside_text": "+14% Counter Hit damage and +2f Counter Hitstun",
+      "downside_text": "+10% incoming Guard Gauge drain on block",
+      "mods": {
+        "counter_dmg_delta": 140,
+        "counter_hitstun_delta": 2,
+        "guard_drain_taken_delta": 100
+      }
+    },
+    {
+      "id": "last_stand",
+      "name": "LAST STAND",
+      "category": "meter",
+      "unlock_level": 15,
+      "upside_text": "+12% all damage dealt at or below 25% HP",
+      "downside_text": "-10% all damage dealt above 75% HP",
+      "mods": {
+        "low_hp_dmg_delta": 120,
+        "high_hp_dmg_delta": -100
+      }
+    }
+  ]
+}

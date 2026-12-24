@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "style_id": "wrestling",
+  "moves": [
+    {
+      "num_id": 301,
+      "input": "5L",
+      "name": "Heavy Chop",
+      "height": "high",
+      "cancel_tier": 1,
+      "startup": 6,
+      "active": 3,
+      "recovery": 8,
+      "damage": 52000,
+      "guard_damage": 10000,
+      "hit_adv": 4,
+      "block_adv": 1,
+      "hitstun": 14,
+      "blockstun": 11,
+      "properties": [
+        "chain_5l_once",
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 302,
+      "input": "2L",
+      "name": "Low Club",
+      "height": "low",
+      "cancel_tier": 1,
+      "startup": 6,
+      "active": 3,
+      "recovery": 9,
+      "damage": 46000,
+      "guard_damage": 8000,
+      "hit_adv": 3,
+      "block_adv": -1,
+      "hitstun": 14,
+      "blockstun": 10,
+      "properties": [
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 303,
+      "input": "6L",
+      "name": "Shoulder Ram",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 9,
+      "active": 4,
+      "recovery": 12,
+      "damage": 76000,
+      "guard_damage": 16000,
+      "hit_adv": 3,
+      "block_adv": -2,
+      "hitstun": 18,
+      "blockstun": 13,
+      "properties": [
+        "advancing"
+      ]
+    },
+    {
+      "num_id": 304,
+      "input": "5K",
+      "name": "Front Stomp",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 10,
+      "active": 4,
+      "recovery": 14,
+      "damage": 82000,
+      "guard_damage": 18000,
+      "hit_adv": 1,
+      "block_adv": -4,
+      "hitstun": 18,
+      "blockstun": 13,
+      "properties": [
+        "heavy_pushback"
+      ]
+    },
+    {
+      "num_id": 305,
+      "input": "2K",
+      "name": "Ankle Pick Sweep",
+      "height": "low",
+      "cancel_tier": 2,
+      "startup": 11,
+      "active": 4,
+      "recovery": 19,
+      "damage": 88000,
+      "guard_damage": 14000,
+      "hit_adv": "kd",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "hard_kd",
+        "no_block_cancel"
+      ]
+    },
+    {
+      "num_id": 306,
+      "input": "5H",
+      "name": "Steel Lariat",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 12,
+      "active": 5,
+      "recovery": 18,
+      "damage": 125000,
+      "guard_damage": 24000,
+      "hit_adv": "kd",
+      "block_adv": -8,
+      "hitstun": 0,
+      "blockstun": 14,
+      "properties": [
+        "armor_6_14",
+        "wall_carry"
+      ]
+    },
+    {
+      "num_id": 307,
+      "input": "2H",
+      "name": "Gut-Wrench Lift",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 11,
+      "active": 4,
+      "recovery": 21,
+      "damage": 105000,
+      "guard_damage": 16000,
+      "hit_adv": "launch",
+      "block_adv": -12,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "anti_air",
+        "launch"
+      ]
+    },
+    {
+      "num_id": 308,
+      "input": "6H",
+      "name": "Double Axe Club",
+      "height": "overhead",
+      "cancel_tier": 3,
+      "startup": 22,
+      "active": 4,
+      "recovery": 14,
+      "damage": 115000,
+      "guard_damage": 24000,
+      "hit_adv": 5,
+      "block_adv": -3,
+      "hitstun": 22,
+      "blockstun": 14,
+      "properties": [
+        "overhead"
+      ]
+    },
+    {
+      "num_id": 309,
+      "input": "5G",
+      "name": "Concrete Suplex",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 5,
+      "active": 3,
+      "recovery": 25,
+      "damage": 145000,
+      "guard_damage": 0,
+      "hit_adv": "kd",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 27,
+      "properties": [
+        "throw",
+        "wide_grab_range"
+      ]
+    },
+    {
+      "num_id": 310,
+      "input": "6G",
+      "name": "Cage Whip",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 7,
+      "active": 3,
+      "recovery": 26,
+      "damage": 85000,
+      "guard_damage": 0,
+      "hit_adv": "splat",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 28,
+      "properties": [
+        "throw",
+        "long_wall_whip"
+      ]
+    },
+    {
+      "num_id": 311,
+      "input": "4G",
+      "name": "Iron Clinch Catch",
+      "height": "parry",
+      "cancel_tier": 0,
+      "startup": 4,
+      "active": 12,
+      "recovery": 25,
+      "damage": 45000,
+      "guard_damage": 0,
+      "hit_adv": 14,
+      "block_adv": 0,
+      "hitstun": 50,
+      "blockstun": 36,
+      "properties": [
+        "parry_high_mid"
+      ]
+    },
+    {
+      "num_id": 312,
+      "input": "2G_A",
+      "name": "Diving Shoulder Tackle",
+      "height": "mid",
+      "cancel_tier": 4,
+      "startup": 13,
+      "active": 5,
+      "recovery": 21,
+      "damage": 125000,
+      "guard_damage": 22000,
+      "hit_adv": "splat",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 15,
+      "properties": [
+        "special_a",
+        "wall_splat"
+      ]
+    },
+    {
+      "num_id": 313,
+      "input": "2G_B",
+      "name": "Bearhug Spinebuster",
+      "height": "throw",
+      "cancel_tier": 4,
+      "startup": 8,
+      "active": 3,
+      "recovery": 34,
+      "damage": 175000,
+      "guard_damage": 0,
+      "hit_adv": "kd",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 36,
+      "properties": [
+        "special_b",
+        "unlock_lv_8",
+        "style_xp_500",
+        "command_grab",
+        "armor_3_7"
+      ]
+    }
+  ]
+}

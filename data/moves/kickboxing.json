@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "style_id": "kickboxing",
+  "moves": [
+    {
+      "num_id": 401,
+      "input": "5L",
+      "name": "Lead Jab",
+      "height": "high",
+      "cancel_tier": 1,
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 44000,
+      "guard_damage": 8000,
+      "hit_adv": 4,
+      "block_adv": 1,
+      "hitstun": 14,
+      "blockstun": 11,
+      "properties": [
+        "chain_5l_once",
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 402,
+      "input": "2L",
+      "name": "Inside Leg Tap",
+      "height": "low",
+      "cancel_tier": 1,
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 40000,
+      "guard_damage": 7000,
+      "hit_adv": 3,
+      "block_adv": -1,
+      "hitstun": 13,
+      "blockstun": 9,
+      "properties": [
+        "starter_scale_850"
+      ]
+    },
+    {
+      "num_id": 403,
+      "input": "6L",
+      "name": "Pushing Teep",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 8,
+      "active": 4,
+      "recovery": 12,
+      "damage": 66000,
+      "guard_damage": 14000,
+      "hit_adv": 2,
+      "block_adv": -3,
+      "hitstun": 17,
+      "blockstun": 12,
+      "properties": [
+        "long_reach",
+        "heavy_pushback"
+      ]
+    },
+    {
+      "num_id": 404,
+      "input": "5K",
+      "name": "Whip Roundhouse",
+      "height": "mid",
+      "cancel_tier": 2,
+      "startup": 8,
+      "active": 4,
+      "recovery": 12,
+      "damage": 80000,
+      "guard_damage": 16000,
+      "hit_adv": 3,
+      "block_adv": -3,
+      "hitstun": 18,
+      "blockstun": 12,
+      "properties": [
+        "long_reach",
+        "cancel_on_hit"
+      ]
+    },
+    {
+      "num_id": 405,
+      "input": "2K",
+      "name": "Low Shin Chop",
+      "height": "low",
+      "cancel_tier": 2,
+      "startup": 8,
+      "active": 3,
+      "recovery": 14,
+      "damage": 72000,
+      "guard_damage": 14000,
+      "hit_adv": 2,
+      "block_adv": -4,
+      "hitstun": 18,
+      "blockstun": 12,
+      "properties": [
+        "long_reach"
+      ]
+    },
+    {
+      "num_id": 406,
+      "input": "5H",
+      "name": "Heavy Body Kick",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 11,
+      "active": 4,
+      "recovery": 16,
+      "damage": 112000,
+      "guard_damage": 22000,
+      "hit_adv": 2,
+      "block_adv": -6,
+      "hitstun": 21,
+      "blockstun": 13,
+      "properties": [
+        "long_reach",
+        "wall_carry"
+      ]
+    },
+    {
+      "num_id": 407,
+      "input": "2H",
+      "name": "Rising Switch Knee",
+      "height": "mid",
+      "cancel_tier": 3,
+      "startup": 9,
+      "active": 4,
+      "recovery": 19,
+      "damage": 96000,
+      "guard_damage": 16000,
+      "hit_adv": "launch",
+      "block_adv": -10,
+      "hitstun": 0,
+      "blockstun": 12,
+      "properties": [
+        "anti_air",
+        "launch"
+      ]
+    },
+    {
+      "num_id": 408,
+      "input": "6H",
+      "name": "Falling Axe Kick",
+      "height": "overhead",
+      "cancel_tier": 3,
+      "startup": 20,
+      "active": 4,
+      "recovery": 15,
+      "damage": 102000,
+      "guard_damage": 20000,
+      "hit_adv": 3,
+      "block_adv": -5,
+      "hitstun": 21,
+      "blockstun": 13,
+      "properties": [
+        "overhead",
+        "long_reach"
+      ]
+    },
+    {
+      "num_id": 409,
+      "input": "5G",
+      "name": "Thai Plum Knee",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 6,
+      "active": 3,
+      "recovery": 24,
+      "damage": 112000,
+      "guard_damage": 12000,
+      "hit_adv": "kd",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 26,
+      "properties": [
+        "throw",
+        "spacing_reset"
+      ]
+    },
+    {
+      "num_id": 410,
+      "input": "6G",
+      "name": "Clinch Hip Toss",
+      "height": "throw",
+      "cancel_tier": 0,
+      "startup": 8,
+      "active": 3,
+      "recovery": 25,
+      "damage": 70000,
+      "guard_damage": 0,
+      "hit_adv": "splat",
+      "block_adv": 0,
+      "hitstun": 0,
+      "blockstun": 27,
+      "properties": [
+        "throw",
+        "wall_whip"
+      ]
+    },
+    {
+      "num_id": 411,
+      "input": "4G",
+      "name": "Shin Check Counter",
+      "height": "parry",
+      "cancel_tier": 0,
+      "startup": 3,
+      "active": 11,
+      "recovery": 23,
+      "damage": 30000,
+      "guard_damage": 10000,
+      "hit_adv": 14,
+      "block_adv": 0,
+      "hitstun": 47,
+      "blockstun": 33,
+      "properties": [
+        "parry_high_mid"
+      ]
+    },
+    {
+      "num_id": 412,
+      "input": "2G_A",
+      "name": "Flying Step Knee",
+      "height": "mid",
+      "cancel_tier": 4,
+      "startup": 11,
+      "active": 5,
+      "recovery": 20,
+      "damage": 120000,
+      "guard_damage": 20000,
+      "hit_adv": "splat",
+      "block_adv": -9,
+      "hitstun": 0,
+      "blockstun": 15,
+      "properties": [
+        "special_a",
+        "low_crush",
+        "wall_splat"
+      ]
+    },
+    {
+      "num_id": 413,
+      "input": "2G_B",
+      "name": "Double Switch Kick",
+      "height": "low_mid",
+      "cancel_tier": 4,
+      "startup": 10,
+      "active": 7,
+      "recovery": 20,
+      "damage": 130000,
+      "guard_damage": 24000,
+      "hit_adv": "kd",
+      "block_adv": -9,
+      "hitstun": 0,
+      "blockstun": 17,
+      "properties": [
+        "special_b",
+        "unlock_lv_7",
+        "style_xp_500"
+      ],
+      "multi_hit_active": [
+        3,
+        4
+      ]
+    }
+  ]
+}

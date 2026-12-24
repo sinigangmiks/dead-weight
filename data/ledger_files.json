@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "id": "ledger_01",
+      "file_number": "01",
+      "unlock_level": 2,
+      "title": "ROUTE 9 BURNED SLIP (PBR-HDG-04)",
+      "artifact_label": "Thermal Freight Receipt & C-60 Cassette",
+      "linked_fighters": [
+        "datu",
+        "braga",
+        "sojin"
+      ],
+      "body": "CARGO MANIFEST COPY // OFF-BOOK RUN\nDISPATCH: BALEN-ABU BAY 4, FREIGHT ROUTE 9 (NIGHT SHIFT)\nREF CODE: PBR-HDG-04 (PORTO BRASA -> HAEDONG PIER, REROUTED)\nESCROW STATUS: VOIDED BY ISSUER. DO NOT HONOR AT PORT DESK.\n\nHandwritten margin note in ballpoint, Datu's garage ledger:\n\"Client paid half up front for a midnight drop past the Lahar Flats weigh station. Never showed at the turnoff. Box held no diesel parts, just a voided port payout slip and a bootleg tape. Three days later, two out-of-town hitters walked into Bay 4 asking for the box by serial number. They did not leave standing, and they will not be the last.\""
+    },
+    {
+      "id": "ledger_02",
+      "file_number": "02",
+      "unlock_level": 7,
+      "title": "SCORCHED E.R. TOWEL AND DEBT SHEET",
+      "artifact_label": "Half-Burned Corner Towel & Port Bookie Tally",
+      "linked_fighters": [
+        "braga",
+        "cruz"
+      ],
+      "body": "ATLANTIC DOCKYARDS // PIT PURSE RECONCILIATION\nHOLDING COMPANY: MERIDIAN TRANSIT SHELL #19 (DISSOLVED)\nCONTAINER ESCROW HOLD: PBR-HDG-04 // AMOUNT: [STRUCK OUT]\nCROSS-REF: GIMNASIO EL RELOJ (E.R.), PASO ROJO, LIQUIDATED 14 MONTHS PRIOR\n\nLocker note tucked behind the tally, Braga's handwriting:\n\"Six months of pit fights in Porto Brasa and the payout bag evaporates overnight. Same shell office that drained my purse locked the doors on a boxing gym across the border in Paso Rojo. Whoever kept these books did not just skim the top. They emptied five cities at once and burned the receipts.\""
+    },
+    {
+      "id": "ledger_03",
+      "file_number": "03",
+      "unlock_level": 11,
+      "title": "THE SPLICED SOUTH ARCHWAY TAPE",
+      "artifact_label": "Quarter-Inch Reel Dub & Studio Waveform Log",
+      "linked_fighters": [
+        "okafor",
+        "brooks",
+        "cruz",
+        "sojin"
+      ],
+      "body": "MASTERING LOG // EAST HARROW STUDIO B (ENGINEER: N. BROOKS)\nSOURCE: SEALED MASTER FROM T. OKAFOR (SOUTH ARCHWAY). TRADED FOR SHELTER BY AN UNNAMED COURIER WEARING RED-EDGED E.R. WRAPS.\n\nTRACK 09 OUTRO, HIDDEN SPLICE AT 03:41.2 (20 SECONDS RAW ROOM MIC):\n[03:41.4] Heavy cage bell strikes twice. Crowd noise cuts dead.\n[03:45.0] Electrical breaker slam. Sodium lamps buzz down to silence.\n[03:49.8] Bootsteps sprinting across wet concrete. Unidentified voice: \"Seal Berth 14 at Haedong before dawn. Leave the cameras dark. The Bookkeeper is pulling the plug.\"\n[03:58.1] One muffled impact. Recording snaps to static hiss."
+    },
+    {
+      "id": "ledger_04",
+      "file_number": "04",
+      "unlock_level": 17,
+      "title": "EMPTY CONTAINER LOG (HAEDONG PIER)",
+      "artifact_label": "Carbon-Copy Crane Berth Log & Cracked MiniDV Housing",
+      "linked_fighters": [
+        "sojin",
+        "datu",
+        "braga",
+        "blank"
+      ],
+      "body": "HAEDONG PIER // SOUTH BERTH 14 INSPECTION\nCONTAINER ID: PBR-HDG-04 // DECLARED WEIGHT: 14.2 TONS // ACTUAL WEIGHT: TARE (EMPTY)\nSEAL STATUS: TAMPERED PRIOR TO OFFLOAD. LOCK BOLT SHEARED FROM INSIDE.\n\nInspector addendum, Park So-jin:\n\"Nothing inside the steel box except a shattered MiniDV camera and an unpaid fight contract initialed by The Bookkeeper. Most of the ribbon is chewed up. Only four seconds survive near the end of the reel. The cage is pitch black, four fighters are already down, and one silhouette in a dark utility coat stands dead center without throwing a single wasted step. No face, no name, no corner crew.\""
+    },
+    {
+      "id": "ledger_05",
+      "file_number": "05",
+      "unlock_level": 23,
+      "title": "BORAN-TAU CRATE AMBUSH",
+      "artifact_label": "Torn High-Steppe Freight Escort Receipt",
+      "linked_fighters": [
+        "bekov",
+        "vuk",
+        "tarek",
+        "blank"
+      ],
+      "body": "RAIL CORRIDOR ESCORT // BORAN-TAU DEPOT TO HAEDONG LINE\nCONTRACTOR: D. BEKOV (RETAINED FOR SEALED ESCROW CRATE TRANSFER)\nINCIDENT REPORT (UNFILED):\n\n\"The handoff was a setup from minute one. Same broker who hired Vukasin Kostic to guard that Port-Sud gate told us the escrow bag was heading east for settlement. When the train stopped at Boran-Tau, The Bookkeeper stepped out just long enough to check the lock. I saw his face under the depot lamp. Before my crew could draw, a quiet fighter in plain white wraps stepped out of the boxcar shadow and dropped four armed guards bare-handed in under twenty seconds. Did not speak. Did not touch the money. Just waited for the next door to open.\""
+    },
+    {
+      "id": "ledger_06",
+      "file_number": "06",
+      "unlock_level": 28,
+      "title": "BOUT 00 BLACKOUT TRANSCRIPT ([REDACTED])",
+      "artifact_label": "Reconstructed Corrupted Digital Printout",
+      "linked_fighters": [
+        "all",
+        "blank"
+      ],
+      "body": "DEAD LEDGER ARCHIVE // ENTRY 00 // INTEGRITY: 19% (CORRUPTED)\nLOCATION: [REDACTED] // WITNESSES: 0 VERIFIED // ESCROW: ZEROED\n\n[00:00:04] BOOKKEEPER: \"Cut the breakers on my signal. Once the ledger closes, every port ring owes us twice what they lost.\"\n[00:00:11] VOICE 2 (DISTORTED): \"You left the camera rolling. And you locked the wrong person inside the cage.\"\n[00:00:19] [AUDIO DROPOUT, 14 SECONDS MISSING]\n[00:00:33] BOOKKEEPER: \"That was not part of the purse. Who are you?\"\n[00:00:36] [NO VOCAL RESPONSE. SINGLE HEAVY IMPACT. TAPE SHREDS.]\n\nSystem Footer: SUBJECT FILE SLOT 10 (BLANK) REMAINS SEALED. TRUE IDENTITY AND REMAINING 14 SECONDS OF BOUT 00 PENDING ENDGAME DECRYPTION."
+    }
+  ]
+}

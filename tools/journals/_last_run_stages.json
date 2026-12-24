@@ -1,0 +1,37 @@
+{
+  "overall_ok": true,
+  "orphan_node_count": "0",
+  "runtime_assert_count": "33",
+  "stages": [
+    {
+      "label": "Stage 0: Asset Sync",
+      "ok": true,
+      "detail": "PASS (0.2s)",
+      "tail": "[sync_assets] OK: tracks=0 copied=0 transcoded=0 licenses=0 manifest=assets/music/albums/manifest.json\n"
+    },
+    {
+      "label": "Stage 1: Godot Import",
+      "ok": true,
+      "detail": "PASS (5.8s)",
+      "tail": "res://assets/fonts/DW_LedgerUI.ttf: Pixel font detected, disabling subpixel positioning.\nres://assets/fonts/DW_IronStencil.ttf: Pixel font detected, disabling subpixel positioning.\nres://assets/fonts/DW_LedgerUI.ttf: Pixel font detected, disabling hinting.\nres://assets/fonts/DW_IronStencil.ttf: Pixel font detected, disabling hinting.\n[  75% ] \u001b[90m\u001b[1mreimport\u001b[22m | whiff_heavy.wav\u001b[39m\u001b[0m\n[  78% ] \u001b[90m\u001b[1mreimport\u001b[22m | wall_splat.wav\u001b[39m\u001b[0m\n[  80% ] \u001b[90m\u001b[1mreimport\u001b[22m | whiff_light.wav\u001b[39m\u001b[0m\n[  82% ] \u001b[90m\u001b[1mreimport\u001b[22m | whiff_heavy.wav\u001b[39m\u001b[0m\n[  85% ] \u001b[90m\u001b[1mreimport\u001b[22m | wall_splat.wav\u001b[39m\u001b[0m\n[  87% ] \u001b[90m\u001b[1mreimport\u001b[22m | ui_tap.wav\u001b[39m\u001b[0m\n[  90% ] \u001b[90m\u001b[1mreimport\u001b[22m | ui_error.wav\u001b[39m\u001b[0m\n[  92% ] \u001b[90m\u001b[1mreimport\u001b[22m | ui_confirm.wav\u001b[39m\u001b[0m\n[  95% ] \u001b[90m\u001b[1mreimport\u001b[22m | ui_back.wav\u001b[39m\u001b[0m\n[  97% ] \u001b[90m\u001b[1mreimport\u001b[22m | Finalizing Asset Import...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Started (Re)Importing Assets (40 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Executing post-reimport operations...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
+    },
+    {
+      "label": "Stage 2: Godot Check-Only",
+      "ok": true,
+      "detail": "PASS (0.3s)",
+      "tail": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n"
+    },
+    {
+      "label": "Stage 3: Headless Smoke Test",
+      "ok": true,
+      "detail": "PASS (0.3s)",
+      "tail": "[PASS] Font loads: res://assets/fonts/DW_IronStencil.ttf\n[PASS] Font loads: res://assets/fonts/DW_ImpactPixel.ttf\n[PASS] Font loads: res://assets/fonts/DW_LedgerUI.ttf\n[PASS] Icon loads: res://icon.png\n[PASS] Icon loads: res://assets/ui/icon_192.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_fg.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_bg.png\n[PASS] Icon loads: res://assets/ui/icon_monochrome.png\n[PASS] SFX WAV count == 30\n[PASS] All SFX WAVs load as AudioStreamWAV\n[PASS] Data JSON parses: res://data/roster.json\n[PASS] Data JSON parses: res://data/ledger_files.json\n[PASS] Data JSON parses: res://data/perks.json\n[PASS] Data JSON parses: res://data/progression.json\n[PASS] Data JSON parses: res://data/ultimates.json\n[PASS] Data JSON parses: res://data/arenas/balen_abu_yard.json\n[PASS] Data JSON parses: res://data/moves/dirty_boxing.json\n[PASS] Data JSON parses: res://data/moves/kickboxing.json\n[PASS] Data JSON parses: res://data/moves/martial_arts.json\n[PASS] Data JSON parses: res://data/moves/streetfighting.json\n[PASS] Data JSON parses: res://data/moves/wrestling.json\nASSERT_COUNT=33\nORPHAN_NODE_COUNT=0\n[PASS] Zero orphan nodes\nSMOKE_TEST: PASS (34 assertions)\n"
+    },
+    {
+      "label": "Stage 4: Static Project Audit",
+      "ok": true,
+      "detail": "PASS (0.2s)",
+      "tail": "[verify_sprites] OK: 0 verified sprites present (M0 bare gate)\n[audit_project] PASS: version=0.1.0 wavs=30 data_json=11 addons=empty guardrails=OK\n"
+    }
+  ]
+}

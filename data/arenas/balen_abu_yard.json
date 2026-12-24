@@ -1,0 +1,26 @@
+{
+  "arena_id": "balen_abu_yard",
+  "display_name": "BALEN-ABU DIESEL YARD",
+  "home_fighter_id": "datu",
+  "default_track_id": "album01_route9_dust",
+  "floor_y": 610,
+  "left_wall_x": -480,
+  "right_wall_x": 480,
+  "left_boundary": "wall",
+  "right_boundary": "crowd",
+  "wall_material": "concrete_chain",
+  "ambient_tint_hex": "#E8B96B",
+  "layers": {
+    "sky": "res://assets/arenas/balen_abu_yard/bg_sky.png",
+    "far": "res://assets/arenas/balen_abu_yard/bg_far.png",
+    "mid": "res://assets/arenas/balen_abu_yard/bg_mid.png",
+    "crowd_atlas": "res://assets/arenas/balen_abu_yard/crowd_strip.png",
+    "floor": "res://assets/arenas/balen_abu_yard/floor_bay.png",
+    "fg_frame": "res://assets/arenas/balen_abu_yard/fg_bumper.png"
+  },
+  "ambient_particles": {
+    "type": "volcanic_ash",
+    "max_count": 18,
+    "min_tier": "BALANCED"
+  }
+}

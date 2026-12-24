@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "ultimates": [
+    {
+      "id": "sf_concrete_baptism",
+      "display_name": "CONCRETE BAPTISM",
+      "base_style": "streetfighting",
+      "owner_icon_id": "",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 13,
+      "starter_active": 4,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 28,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        4,
+        12
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 116,
+      "beats": [
+        {
+          "frame": 14,
+          "clip": "strike_5L",
+          "dmg": 70000,
+          "hitstop": 6,
+          "sfx": "hit_mid_1",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 38,
+          "clip": "strike_5H",
+          "dmg": 85000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_1",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 80,
+          "clip": "finisher_sf_slam",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 15000,
+          "knockback_vy": 4000
+        }
+      ]
+    },
+    {
+      "id": "db_liver_breaker",
+      "display_name": "LIVER BREAKER",
+      "base_style": "dirty_boxing",
+      "owner_icon_id": "",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 10,
+      "starter_active": 4,
+      "starter_recovery_whiff": 32,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        6
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 110,
+      "beats": [
+        {
+          "frame": 12,
+          "clip": "strike_5L",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "hit_mid_2",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 32,
+          "clip": "strike_5H",
+          "dmg": 75000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_2",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 74,
+          "clip": "finisher_db_elbow",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "wr_deadweight_driver",
+      "display_name": "DEADWEIGHT DRIVER",
+      "base_style": "wrestling",
+      "owner_icon_id": "",
+      "super_flash_frames": 18,
+      "starter_type": "grab",
+      "starter_startup": 6,
+      "starter_active": 3,
+      "starter_recovery_whiff": 38,
+      "starter_recovery_block": 0,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 124,
+      "beats": [
+        {
+          "frame": 18,
+          "clip": "clinch_5G",
+          "dmg": 60000,
+          "hitstop": 6,
+          "sfx": "clinch_grab",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 52,
+          "clip": "strike_2H",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_3",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 92,
+          "clip": "finisher_wr_driver",
+          "dmg": 200000,
+          "hitstop": 16,
+          "sfx": "body_slam",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 11000,
+          "knockback_vy": 6000
+        }
+      ]
+    },
+    {
+      "id": "kb_shin_shatter",
+      "display_name": "SHIN SHATTER",
+      "base_style": "kickboxing",
+      "owner_icon_id": "",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 11,
+      "starter_active": 5,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 28,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 114,
+      "beats": [
+        {
+          "frame": 14,
+          "clip": "strike_5K",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "hit_mid_3",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 38,
+          "clip": "strike_2K",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_1",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 78,
+          "clip": "finisher_kb_heel",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 16000,
+          "knockback_vy": 5000
+        }
+      ]
+    },
+    {
+      "id": "ma_counter_stamp",
+      "display_name": "COUNTER STAMP",
+      "base_style": "martial_arts",
+      "owner_icon_id": "",
+      "super_flash_frames": 18,
+      "starter_type": "counter_or_strike",
+      "starter_startup": 3,
+      "starter_active": 18,
+      "starter_recovery_whiff": 32,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        4
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 112,
+      "beats": [
+        {
+          "frame": 12,
+          "clip": "strike_6L",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "parry_reversal",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 34,
+          "clip": "strike_5H",
+          "dmg": 75000,
+          "hitstop": 8,
+          "sfx": "hit_mid_1",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 74,
+          "clip": "finisher_ma_palm",
+          "dmg": 150000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 15500,
+          "knockback_vy": 3500
+        }
+      ],
+      "counter_bonus_dmg": 40000
+    },
+    {
+      "id": "datu_grave_shift",
+      "display_name": "GRAVE SHIFT",
+      "base_style": "dirty_boxing",
+      "owner_icon_id": "datu",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 10,
+      "starter_active": 4,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        6
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 112,
+      "beats": [
+        {
+          "frame": 14,
+          "clip": "strike_5L",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "hit_mid_2",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 34,
+          "clip": "strike_5H",
+          "dmg": 75000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_1",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 76,
+          "clip": "finisher_db_elbow",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "braga_port_hook",
+      "display_name": "PORT HOOK",
+      "base_style": "wrestling",
+      "owner_icon_id": "braga",
+      "super_flash_frames": 18,
+      "starter_type": "grab",
+      "starter_startup": 6,
+      "starter_active": 3,
+      "starter_recovery_whiff": 38,
+      "starter_recovery_block": 0,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 122,
+      "beats": [
+        {
+          "frame": 16,
+          "clip": "clinch_5G",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "clinch_grab",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 48,
+          "clip": "strike_2H",
+          "dmg": 85000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_2",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 88,
+          "clip": "finisher_wr_driver",
+          "dmg": 190000,
+          "hitstop": 16,
+          "sfx": "body_slam",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "brooks_side_b",
+      "display_name": "SIDE B",
+      "base_style": "streetfighting",
+      "owner_icon_id": "brooks",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 12,
+      "starter_active": 4,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 28,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        4,
+        11
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 114,
+      "beats": [
+        {
+          "frame": 12,
+          "clip": "strike_5L",
+          "dmg": 70000,
+          "hitstop": 6,
+          "sfx": "hit_light_1",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 36,
+          "clip": "strike_5H",
+          "dmg": 85000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_2",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 78,
+          "clip": "finisher_sf_slam",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "vuk_gatekeeper",
+      "display_name": "GATEKEEPER",
+      "base_style": "wrestling",
+      "owner_icon_id": "vuk",
+      "super_flash_frames": 18,
+      "starter_type": "grab",
+      "starter_startup": 6,
+      "starter_active": 3,
+      "starter_recovery_whiff": 38,
+      "starter_recovery_block": 0,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 124,
+      "beats": [
+        {
+          "frame": 18,
+          "clip": "clinch_5G",
+          "dmg": 60000,
+          "hitstop": 6,
+          "sfx": "clinch_grab",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 50,
+          "clip": "strike_5H",
+          "dmg": 85000,
+          "hitstop": 8,
+          "sfx": "wall_splat",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 90,
+          "clip": "finisher_wr_driver",
+          "dmg": 195000,
+          "hitstop": 16,
+          "sfx": "body_slam",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 16500,
+          "knockback_vy": 4000
+        }
+      ]
+    },
+    {
+      "id": "sojin_berth_zero",
+      "display_name": "BERTH ZERO",
+      "base_style": "martial_arts",
+      "owner_icon_id": "sojin",
+      "super_flash_frames": 18,
+      "starter_type": "counter_or_strike",
+      "starter_startup": 3,
+      "starter_active": 18,
+      "starter_recovery_whiff": 32,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        4
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 112,
+      "beats": [
+        {
+          "frame": 12,
+          "clip": "strike_5K",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "parry_reversal",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 34,
+          "clip": "strike_2H",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_mid_3",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 74,
+          "clip": "finisher_ma_palm",
+          "dmg": 150000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "okafor_archway_collapse",
+      "display_name": "ARCHWAY COLLAPSE",
+      "base_style": "streetfighting",
+      "owner_icon_id": "okafor",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 13,
+      "starter_active": 4,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 28,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        4,
+        12
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 118,
+      "beats": [
+        {
+          "frame": 16,
+          "clip": "strike_5H",
+          "dmg": 80000,
+          "hitstop": 6,
+          "sfx": "hit_heavy_1",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 42,
+          "clip": "strike_5H",
+          "dmg": 90000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_3",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 82,
+          "clip": "finisher_sf_slam",
+          "dmg": 150000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 15000,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "cruz_el_reloj",
+      "display_name": "EL RELOJ",
+      "base_style": "dirty_boxing",
+      "owner_icon_id": "cruz",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 10,
+      "starter_active": 4,
+      "starter_recovery_whiff": 32,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        6
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 114,
+      "beats": [
+        {
+          "frame": 12,
+          "clip": "strike_5L",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "hit_light_2",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 34,
+          "clip": "strike_5H",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_mid_1",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 78,
+          "clip": "finisher_db_elbow",
+          "dmg": 150000,
+          "hitstop": 16,
+          "sfx": "match_bell",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "tarek_north_quarter",
+      "display_name": "NORTH QUARTER",
+      "base_style": "kickboxing",
+      "owner_icon_id": "tarek",
+      "super_flash_frames": 18,
+      "starter_type": "strike",
+      "starter_startup": 11,
+      "starter_active": 5,
+      "starter_recovery_whiff": 34,
+      "starter_recovery_block": 28,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 114,
+      "beats": [
+        {
+          "frame": 14,
+          "clip": "strike_5K",
+          "dmg": 70000,
+          "hitstop": 6,
+          "sfx": "hit_mid_2",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 38,
+          "clip": "strike_2K",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_heavy_2",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 78,
+          "clip": "finisher_kb_heel",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 16500,
+          "knockback_vy": 5000
+        }
+      ]
+    },
+    {
+      "id": "bekov_steppe_winter",
+      "display_name": "STEPPE WINTER",
+      "base_style": "wrestling",
+      "owner_icon_id": "bekov",
+      "super_flash_frames": 18,
+      "starter_type": "grab",
+      "starter_startup": 6,
+      "starter_active": 3,
+      "starter_recovery_whiff": 38,
+      "starter_recovery_block": 0,
+      "invuln_window": [
+        0,
+        0
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 124,
+      "beats": [
+        {
+          "frame": 18,
+          "clip": "clinch_5G",
+          "dmg": 70000,
+          "hitstop": 6,
+          "sfx": "clinch_grab",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 52,
+          "clip": "strike_2H",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "body_slam",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 92,
+          "clip": "finisher_wr_driver",
+          "dmg": 190000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ]
+    },
+    {
+      "id": "blank_corrupted_tape",
+      "display_name": "CORRUPTED TAPE",
+      "base_style": "martial_arts",
+      "owner_icon_id": "blank",
+      "super_flash_frames": 18,
+      "starter_type": "counter_or_strike",
+      "starter_startup": 3,
+      "starter_active": 18,
+      "starter_recovery_whiff": 32,
+      "starter_recovery_block": 26,
+      "invuln_window": [
+        1,
+        4
+      ],
+      "armor_window": [
+        0,
+        0
+      ],
+      "execute_eligible": true,
+      "scaling_floor_permille": 500,
+      "phase2_total_frames": 116,
+      "beats": [
+        {
+          "frame": 16,
+          "clip": "strike_5L",
+          "dmg": 65000,
+          "hitstop": 6,
+          "sfx": "ui_tap",
+          "cam_zoom_permille": 1160,
+          "shake_px": 5
+        },
+        {
+          "frame": 40,
+          "clip": "strike_6L",
+          "dmg": 80000,
+          "hitstop": 8,
+          "sfx": "hit_mid_2",
+          "cam_zoom_permille": 1220,
+          "shake_px": 7
+        },
+        {
+          "frame": 82,
+          "clip": "finisher_ma_palm",
+          "dmg": 155000,
+          "hitstop": 16,
+          "sfx": "ko_drop",
+          "cam_zoom_permille": 1320,
+          "shake_px": 14,
+          "is_final_blow": true,
+          "knockback_vx": 13500,
+          "knockback_vy": 4500
+        }
+      ],
+      "presentation_override": "corrupted_tape_silent_hud"
+    }
+  ]
+}

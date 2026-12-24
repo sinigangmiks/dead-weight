@@ -1,0 +1,25 @@
+# Godot 4
+.godot/
+*.translation
+
+# Builds & artifacts
+builds/
+*.apk
+*.aab
+*.pck
+
+# Signing secrets (NEVER commit)
+secrets/
+*.keystore
+*.jks
+
+# Incoming raw downloads (keep README only)
+incoming_downloads/*
+!incoming_downloads/README.md
+
+# Python & temp files
+__pycache__/
+*.py[cod]
+*.tmp
+tools/progress.md
+tools/raw_renders/

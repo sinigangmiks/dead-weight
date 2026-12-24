@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "serena": {
+      "enabled": false,
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena-mcp-server",
+        "--context",
+        "ide-assistant",
+        "--project",
+        "."
+      ],
+      "env": {
+        "GODOT_LSP_HOST": "127.0.0.1",
+        "GODOT_LSP_PORT": "6005"
+      }
+    },
+    "godot-antigravity-mcp": {
+      "enabled": false,
+      "command": "npx",
+      "args": [
+        "-y",
+        "kmaksuut/godot-antigravity-mcp"
+      ],
+      "env": {
+        "GODOT_PROJECT_PATH": "."
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "godot": {
+    "path": "C:\\Users\\Neian\\Downloads\\Godot_v4.8-stable_win64.exe\\Godot_v4.8-stable_win64_console.exe",
+    "version": "4.8.stable.official.6b1d9928d"
+  },
+  "python": {
+    "path": "C:\\Users\\Neian\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "version": "3.12.10"
+  },
+  "Pillow": {
+    "installed": true,
+    "version": "12.1.1"
+  },
+  "fontTools": {
+    "installed": true,
+    "version": "4.61.1"
+  },
+  "ffmpeg": {
+    "path": null,
+    "version": null,
+    "note": "Not on PATH; build_sfx.py falls back to pure-Python WAV synthesis when ffmpeg is absent."
+  },
+  "blender": {
+    "path": null,
+    "version": null,
+    "note": "Not on PATH; optional for M1+ headless 3D sprite baking."
+  },
+  "git": {
+    "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
+    "version": "2.55.0.windows.5"
+  },
+  "gh": {
+    "path": "C:\\Program Files\\GitHub CLI\\gh.EXE",
+    "version": "2.106.1",
+    "authenticated": true,
+    "account": "sinigangmiks",
+    "repo": "sinigangmiks/dead-weight"
+  },
+  "keytool": {
+    "path": "C:\\Program Files\\Java\\jdk-23\\bin\\keytool.EXE",
+    "available": true
+  },
+  "node": {
+    "path": "C:\\Program Files\\nodejs\\node.EXE",
+    "version": "v24.14.0"
+  },
+  "adb": {
+    "path": null,
+    "version": null,
+    "note": "Not on PATH; needed in M1+ for direct device deploy/logcat."
+  }
+}

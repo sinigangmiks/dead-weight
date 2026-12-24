@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_by": "tools/build_fonts.py",
+  "fonts": [
+    {
+      "file": "assets/fonts/DW_IronStencil.ttf",
+      "family": "DW IronStencil",
+      "bytes": 10424,
+      "md5": "a698a58fed843dbd3bbf5e8a6ab44585",
+      "glyph_count": 56,
+      "license": "Original DEAD WEIGHT Font (Project Owned)"
+    },
+    {
+      "file": "assets/fonts/DW_ImpactPixel.ttf",
+      "family": "DW ImpactPixel",
+      "bytes": 11248,
+      "md5": "3c9d2937b37005acd7bb87d2584e952e",
+      "glyph_count": 56,
+      "license": "Original DEAD WEIGHT Font (Project Owned)"
+    },
+    {
+      "file": "assets/fonts/DW_LedgerUI.ttf",
+      "family": "DW LedgerUI",
+      "bytes": 10396,
+      "md5": "c84a0960c1f4f875de3bce58a8d9c1e6",
+      "glyph_count": 56,
+      "license": "Original DEAD WEIGHT Font (Project Owned)"
+    }
+  ]
+}
