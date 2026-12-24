@@ -1,0 +1,214 @@
+extends Control
+
+## TitleScreen: title_yard.webp backdrop, profile badge with font-fit,
+## live 2x starter fighter + 10-fighter LUT cycler, left menu stack,
+## and sticky modal headers/footers strictly outside ScrollContainer.
+
+const LUT_SHADER: Shader = preload("res://assets/shaders/fighter_lut.gdshader")
+const IDLE_STRIP_TEX: Texture2D = preload("res://assets/sprites/verified/balanced/balanced_idle_strip.png")
+const SOCKETS_JSON_PATH: String = "res://assets/sprites/verified/balanced/sockets.json"
+
+@onready var profile_badge_label: Label = $SafeArea/Root/TopBar/ProfileBadge/BadgeMargin/ProfileBadgeLabel
+@onready var fighter_sprite: Sprite2D = $FighterPreviewAnchor/FighterSprite
+@onready var fighter_name_label: Label = $FighterPreviewAnchor/FighterInfoPanel/InfoVBox/FighterNameLabel
+@onready var fighter_meta_label: Label = $FighterPreviewAnchor/FighterInfoPanel/InfoVBox/FighterMetaLabel
+@onready var p2_mirror_btn: Button = $FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow/P2MirrorButton
+@onready var prev_fighter_btn: Button = $FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow/PrevFighterButton
+@onready var next_fighter_btn: Button = $FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow/NextFighterButton
+
+@onready var play_lan_btn: Button = $SafeArea/Root/LeftMenu/PlayLanButton
+@onready var locker_btn: Button = $SafeArea/Root/LeftMenu/LockerButton
+@onready var practice_btn: Button = $SafeArea/Root/LeftMenu/PracticeButton
+@onready var mixtape_btn: Button = $SafeArea/Root/LeftMenu/MixtapeButton
+@onready var settings_btn: Button = $SafeArea/Root/LeftMenu/SettingsButton
+@onready var updates_btn: Button = $SafeArea/Root/LeftMenu/UpdatesButton
+
+@onready var modal_dimmer: ColorRect = $ModalDimmer
+@onready var info_modal: PanelContainer = $InfoModal
+@onready var modal_title: Label = $InfoModal/VBox/Header/ModalTitle
+@onready var modal_body: Label = $InfoModal/VBox/Scroll/ModalBody
+@onready var modal_close_btn: Button = $InfoModal/VBox/Footer/CloseButton
+
+var _fighter_idx: int = 0
+var _is_p2_mirror: bool = false
+var _frame_regions: Array[Rect2] = []
+var _anim_idx: int = 0
+var _anim_timer: float = 0.0
+var _lut_mat: ShaderMaterial = null
+
+
+func _ready() -> void:
+	_setup_fighter_preview()
+	_setup_profile_badge()
+	_wire_buttons()
+	_close_modal()
+	_refresh_fighter_preview()
+
+
+func _setup_profile_badge() -> void:
+	var txt: String = SaveManager.get_profile_badge_text()
+	profile_badge_label.text = txt
+	_resize_font_to_fit(profile_badge_label, 280.0, 16, 14)
+
+
+static func _resize_font_to_fit(lbl: Label, max_width_px: float, start_size: int, min_size: int = 14) -> void:
+	if lbl == null:
+		return
+	var font: Font = lbl.get_theme_font("font")
+	var chosen: int = maxi(min_size, start_size)
+	if font != null:
+		while chosen > min_size:
+			var w: float = font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, chosen).x
+			if w <= max_width_px:
+				break
+			chosen -= 1
+	lbl.add_theme_font_size_override("font_size", maxi(min_size, chosen))
+
+
+func _setup_fighter_preview() -> void:
+	_lut_mat = ShaderMaterial.new()
+	_lut_mat.resource_local_to_scene = true
+	_lut_mat.shader = LUT_SHADER
+	_lut_mat.set_shader_parameter("flash_amount", 0.0)
+	_lut_mat.set_shader_parameter("flash_color", Color.WHITE)
+	fighter_sprite.material = _lut_mat
+	fighter_sprite.texture = IDLE_STRIP_TEX
+	fighter_sprite.region_enabled = true
+	fighter_sprite.scale = Vector2(float(GameProportions.FIGHTER_SCALE), float(GameProportions.FIGHTER_SCALE))
+	fighter_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+	_frame_regions.clear()
+	if FileAccess.file_exists(SOCKETS_JSON_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SOCKETS_JSON_PATH))
+		if parsed is Dictionary:
+			var clips: Dictionary = (parsed as Dictionary).get("clips", {}) as Dictionary
+			var idle_clip: Dictionary = clips.get("idle", {}) as Dictionary
+			var frames: Array = idle_clip.get("frames", []) as Array
+			for fm: Variant in frames:
+				if fm is Dictionary:
+					var reg: Array = (fm as Dictionary).get("region", []) as Array
+					if reg.size() == 4:
+						_frame_regions.append(Rect2(float(reg[0]), float(reg[1]), float(reg[2]), float(reg[3])))
+	if _frame_regions.is_empty():
+		_frame_regions.append(Rect2(3.0, 3.0, float(GameProportions.FIGHTER_CELL_PX), float(GameProportions.FIGHTER_CELL_PX)))
+	fighter_sprite.region_rect = _frame_regions[0]
+
+
+func _wire_buttons() -> void:
+	prev_fighter_btn.pressed.connect(func() -> void: _cycle_fighter(-1))
+	next_fighter_btn.pressed.connect(func() -> void: _cycle_fighter(1))
+	p2_mirror_btn.pressed.connect(_toggle_p2_mirror)
+
+	play_lan_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_confirm")
+		TransitionManager.transition_to("res://scenes/ui/LanStub.tscn", TransitionManager.MODE_VS_MATCH)
+	)
+	locker_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_confirm")
+		TransitionManager.transition_to("res://scenes/ui/LockerStub.tscn", TransitionManager.MODE_LOCKER)
+	)
+	practice_btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_confirm")
+		TransitionManager.transition_to("res://scenes/ui/PracticeStub.tscn", TransitionManager.MODE_PRACTICE)
+	)
+	mixtape_btn.pressed.connect(_open_mixtape_modal)
+	settings_btn.pressed.connect(_open_settings_modal)
+	updates_btn.pressed.connect(_open_updates_modal)
+	modal_close_btn.pressed.connect(_close_modal)
+
+
+func _process(delta: float) -> void:
+	if _frame_regions.size() <= 1:
+		return
+	_anim_timer += delta
+	if _anim_timer >= 0.16:
+		_anim_timer = 0.0
+		_anim_idx = (_anim_idx + 1) % _frame_regions.size()
+		fighter_sprite.region_rect = _frame_regions[_anim_idx]
+
+
+func _cycle_fighter(step: int) -> void:
+	var list: Array[Dictionary] = RosterDB.get_fighters()
+	if list.is_empty():
+		return
+	AudioManager.play_sfx("ui_tap")
+	_fighter_idx = (_fighter_idx + step + list.size()) % list.size()
+	_refresh_fighter_preview()
+
+
+func _toggle_p2_mirror() -> void:
+	AudioManager.play_sfx("ui_tap")
+	_is_p2_mirror = not _is_p2_mirror
+	_refresh_fighter_preview()
+
+
+func _refresh_fighter_preview() -> void:
+	var list: Array[Dictionary] = RosterDB.get_fighters()
+	if list.is_empty():
+		fighter_name_label.text = "NO ROSTER"
+		fighter_meta_label.text = "data/roster.json missing"
+		return
+	var f: Dictionary = list[_fighter_idx]
+	var fid: String = str(f.get("id", "datu"))
+	var lut: ImageTexture = RosterDB.get_fighter_lut(fid, _is_p2_mirror)
+	if _lut_mat != null:
+		_lut_mat.set_shader_parameter("palette_lut", lut)
+	fighter_sprite.flip_h = _is_p2_mirror
+	fighter_name_label.text = "%02d // %s%s" % [
+		_fighter_idx + 1,
+		str(f.get("display_name", fid.to_upper())),
+		" [P2]" if _is_p2_mirror else " [P1]",
+	]
+	fighter_meta_label.text = "%s | %s + %s" % [
+		str(f.get("origin", "")),
+		str(f.get("style_slot_1", "")),
+		str(f.get("style_slot_2", "")),
+	]
+	p2_mirror_btn.text = "MIRROR: P2" if _is_p2_mirror else "MIRROR: P1"
+
+
+func _open_mixtape_modal() -> void:
+	AudioManager.play_sfx("tape_insert")
+	var tracks: Array[Dictionary] = AudioManager.get_tracks()
+	var text: String = "Tracks in manifest: %d\n\n" % tracks.size()
+	if tracks.is_empty():
+		text += "No OGG tracks bundled yet. Drop CC0/OFL audio into\nincoming_downloads/music/ and run tools/sync_assets.py."
+	else:
+		for t: Dictionary in tracks:
+			text += "- %s (%s)\n" % [str(t.get("title", "")), str(t.get("album", ""))]
+	_show_modal("MIXTAPE DECK", text)
+
+
+func _open_settings_modal() -> void:
+	AudioManager.play_sfx("ui_tap")
+	var text: String = "Perf Overlay: %s\nGraphics Tier: %s\nReduced Shake: %s\nMicro Haptics: %s\nMaster %.0f%% | Music %.0f%% | SFX %.0f%%\n\nConfigure live toggles and TEST HIT/SHAKE from BootHub Settings." % [
+		PerfOverlay.get_mode(),
+		AdaptivePerfManager.current_tier,
+		"ON" if SettingsManager.reduced_screen_shake else "OFF",
+		"ON" if SettingsManager.micro_haptics else "OFF",
+		SettingsManager.master_vol * 100.0,
+		SettingsManager.music_vol * 100.0,
+		SettingsManager.sfx_vol * 100.0,
+	]
+	_show_modal("SETTINGS", text)
+
+
+func _open_updates_modal() -> void:
+	AudioManager.play_sfx("ui_tap")
+	_show_modal("UPDATES", "Status: %s\n%s\n\n%s" % [
+		Updater.status,
+		Updater.last_summary,
+		Updater.get_install_hints(),
+	])
+
+
+func _show_modal(title: String, body: String) -> void:
+	modal_title.text = title
+	modal_body.text = body
+	modal_dimmer.visible = true
+	info_modal.visible = true
+
+
+func _close_modal() -> void:
+	modal_dimmer.visible = false
+	info_modal.visible = false

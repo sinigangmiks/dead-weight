@@ -12,10 +12,21 @@ config_version=5
 
 config/name="DEAD WEIGHT"
 config/version="0.1.0"
-run/main_scene="res://scenes/BootPlaceholder.tscn"
+run/main_scene="res://scenes/ui/BootHub.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.png"
+
+[autoload]
+
+SettingsManager="*res://scripts/autoload/SettingsManager.gd"
+AdaptivePerfManager="*res://scripts/autoload/AdaptivePerfManager.gd"
+PerfOverlay="*res://scripts/autoload/PerfOverlay.gd"
+RosterDB="*res://scripts/autoload/RosterDB.gd"
+SaveManager="*res://scripts/autoload/SaveManager.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
+TransitionManager="*res://scripts/autoload/TransitionManager.gd"
+Updater="*res://scripts/autoload/Updater.gd"
 
 [display]
 

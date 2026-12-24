@@ -1,0 +1,244 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/TitleScreen.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaMargin.gd" id="3_safe"]
+[ext_resource type="FontFile" path="res://assets/fonts/DW_IronStencil.ttf" id="4_stencil"]
+[ext_resource type="Texture2D" path="res://assets/loading/title_yard.webp" id="5_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/modal_frame.png" id="6_modal_tex"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_modal"]
+texture = ExtResource("6_modal_tex")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FighterPreviewAnchor" type="Node2D" parent="."]
+position = Vector2(880, 480)
+
+[node name="FighterSprite" type="Sprite2D" parent="FighterPreviewAnchor"]
+texture_filter = 1
+position = Vector2(0, -102)
+scale = Vector2(2, 2)
+
+[node name="FighterInfoPanel" type="PanelContainer" parent="FighterPreviewAnchor"]
+offset_left = -190.0
+offset_top = 48.0
+offset_right = 190.0
+offset_bottom = 188.0
+
+[node name="InfoVBox" type="VBoxContainer" parent="FighterPreviewAnchor/FighterInfoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FighterNameLabel" type="Label" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.72, 0.42, 1)
+theme_override_fonts/font = ExtResource("4_stencil")
+theme_override_font_sizes/font_size = 22
+text = "01 // DATU [P1]"
+horizontal_alignment = 1
+
+[node name="FighterMetaLabel" type="Label" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Balen-Abu | dirty_boxing + streetfighting"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="CyclerRow" type="HBoxContainer" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrevFighterButton" type="Button" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "< PREV"
+
+[node name="P2MirrorButton" type="Button" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "MIRROR: P1"
+
+[node name="NextFighterButton" type="Button" parent="FighterPreviewAnchor/FighterInfoPanel/InfoVBox/CyclerRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NEXT >"
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_safe")
+
+[node name="Root" type="Control" parent="SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="SafeArea/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="SafeArea/Root/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_fonts/font = ExtResource("4_stencil")
+theme_override_font_sizes/font_size = 44
+text = "DEAD WEIGHT"
+
+[node name="Spacer" type="Control" parent="SafeArea/Root/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ProfileBadge" type="PanelContainer" parent="SafeArea/Root/TopBar"]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+
+[node name="BadgeMargin" type="MarginContainer" parent="SafeArea/Root/TopBar/ProfileBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+
+[node name="ProfileBadgeLabel" type="Label" parent="SafeArea/Root/TopBar/ProfileBadge/BadgeMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "PLAYER 1 | LV 01 | XP 0 / 500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftMenu" type="VBoxContainer" parent="SafeArea/Root"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -170.0
+offset_right = 310.0
+offset_bottom = 210.0
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PlayLanButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 52)
+layout_mode = 2
+text = "PLAY LAN"
+
+[node name="LockerButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 52)
+layout_mode = 2
+text = "ROSTER / LOCKER"
+
+[node name="PracticeButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 52)
+layout_mode = 2
+text = "PRACTICE / TUTORIAL"
+
+[node name="MixtapeButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 48)
+layout_mode = 2
+text = "MIXTAPE"
+
+[node name="SettingsButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 48)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="UpdatesButton" type="Button" parent="SafeArea/Root/LeftMenu"]
+custom_minimum_size = Vector2(310, 48)
+layout_mode = 2
+text = "UPDATES"
+
+[node name="ModalDimmer" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="InfoModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -180.0
+offset_right = 310.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_modal")
+
+[node name="VBox" type="VBoxContainer" parent="InfoModal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="InfoModal/VBox"]
+layout_mode = 2
+
+[node name="ModalTitle" type="Label" parent="InfoModal/VBox/Header"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_stencil")
+theme_override_font_sizes/font_size = 24
+text = "INFO"
+
+[node name="Scroll" type="ScrollContainer" parent="InfoModal/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ModalBody" type="Label" parent="InfoModal/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "..."
+autowrap_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="InfoModal/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseButton" type="Button" parent="InfoModal/VBox/Footer"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "CLOSE"

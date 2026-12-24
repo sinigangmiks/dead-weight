@@ -41,6 +41,28 @@ FORBIDDEN_IN_ASSETS_PATTERNS = [
     "*.html",
 ]
 
+REQUIRED_AUTOLOADS = [
+    "SettingsManager",
+    "AdaptivePerfManager",
+    "PerfOverlay",
+    "RosterDB",
+    "SaveManager",
+    "AudioManager",
+    "TransitionManager",
+    "Updater",
+]
+
+REQUIRED_CLASS_NAMES = [
+    "AppConfig",
+    "GameProportions",
+    "SafeAreaMargin",
+]
+
+FORBIDDEN_IN_PERF_OVERLAY = [
+    "MEMORY_STATIC",
+    "OBJECT_ORPHAN_NODE_COUNT",
+]
+
 
 def rel_posix(p: Path) -> str:
     return p.relative_to(ROOT).as_posix()
@@ -213,6 +235,14 @@ def check_hygiene(errors: List[str]) -> None:
             for hit in sorted(assets.rglob(pat)):
                 errors.append(f"[journal/proof in assets/] {rel_posix(hit)}")
 
+    tools_dir = ROOT / "tools"
+    if tools_dir.is_dir():
+        if not (tools_dir / ".gdignore").is_file():
+            errors.append("[tools/.gdignore missing] tools/.gdignore is required to prevent Godot importing tools/")
+        stray_imports = sorted(tools_dir.rglob("*.import"))
+        for imp in stray_imports:
+            errors.append(f"[stray import in tools/] {rel_posix(imp)}")
+
 
 def check_data_json(errors: List[str]) -> int:
     data_dir = ROOT / "data"
@@ -229,12 +259,54 @@ def check_data_json(errors: List[str]) -> int:
     return count
 
 
+def check_m1_autoloads_and_classes(errors: List[str]) -> None:
+    pg = ROOT / "project.godot"
+    if pg.is_file():
+        pg_txt = read_text(pg)
+        for al in REQUIRED_AUTOLOADS:
+            if f'{al}="*res://scripts/autoload/{al}.gd"' not in pg_txt:
+                errors.append(f"[autoload missing] project.godot missing autoload '{al}'")
+        if 'run/main_scene="res://scenes/ui/BootHub.tscn"' not in pg_txt:
+            errors.append("[main_scene guardrail] project.godot must point run/main_scene to res://scenes/ui/BootHub.tscn")
+
+    found_classes = set()
+    scripts_dir = ROOT / "scripts"
+    if scripts_dir.is_dir():
+        for gd in scripts_dir.rglob("*.gd"):
+            m = re.search(r"^\s*class_name\s+(\w+)", read_text(gd), re.M)
+            if m:
+                found_classes.add(m.group(1))
+    for cname in REQUIRED_CLASS_NAMES:
+        if cname not in found_classes:
+            errors.append(f"[class_name missing] required class_name '{cname}' not found under scripts/")
+
+    po = ROOT / "scripts" / "autoload" / "PerfOverlay.gd"
+    if po.is_file():
+        po_txt = read_text(po)
+        for tok in FORBIDDEN_IN_PERF_OVERLAY:
+            if tok in po_txt:
+                errors.append(f"[PerfOverlay release-safe guardrail] forbidden monitor '{tok}' in PerfOverlay.gd")
+
+    for req_file in [
+        "assets/ui/main_theme.tres",
+        "assets/shaders/fighter_lut.gdshader",
+        "scenes/ui/BootHub.tscn",
+        "scenes/ui/TitleScreen.tscn",
+        "scenes/ui/LanStub.tscn",
+        "scenes/ui/LockerStub.tscn",
+        "scenes/ui/PracticeStub.tscn",
+    ]:
+        if not (ROOT / req_file).is_file():
+            errors.append(f"[missing M1 file] {req_file}")
+
+
 def main() -> int:
     errors: List[str] = []
     pg_ver = check_project_godot(errors)
     ep_ver = check_export_presets(errors)
     check_version_sync(pg_ver, ep_ver, errors)
     check_scripts_and_scenes(errors)
+    check_m1_autoloads_and_classes(errors)
     wav_count = check_wav_imports(errors)
     check_hygiene(errors)
     json_count = check_data_json(errors)

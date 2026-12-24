@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2gfalxea4y86"
-path="res://.godot/imported/sfx_waveform_proof.png-9b4a3bdc94236df941526b11b2d0bcb3.ctex"
+uid="uid://dgwsabxu0ipm1"
+path="res://.godot/imported/practice_lab.webp-2ed4ce25aa88f13053e0972e19151492.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tools/asset_catalog/sfx_waveform_proof.png"
-dest_files=["res://.godot/imported/sfx_waveform_proof.png-9b4a3bdc94236df941526b11b2d0bcb3.ctex"]
+source_file="res://assets/loading/practice_lab.webp"
+dest_files=["res://.godot/imported/practice_lab.webp-2ed4ce25aa88f13053e0972e19151492.ctex"]
 
 [params]
 

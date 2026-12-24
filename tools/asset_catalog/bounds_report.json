@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_by": "tools/pack_sprites.py",
+  "actors": [
+    {
+      "actor_id": "balanced",
+      "tier": "fighter_base",
+      "core_body_rect": [
+        28,
+        14,
+        75,
+        99
+      ],
+      "foot_anchor_x": 58.0,
+      "foot_anchor_y": 112.0,
+      "max_clip_foot_drift_px": 0.0,
+      "stance_width_bottom_25pct": 61,
+      "weapon_reach_x": 25,
+      "full_clip_rect": [
+        21,
+        14,
+        107,
+        99
+      ],
+      "glow_ratio": 0.0,
+      "scale_factor": 2.0,
+      "rendered_h": 198.0,
+      "overhead_y_offset": -210.0,
+      "base_ring_r": 61.0,
+      "cell_size": [
+        128,
+        128
+      ],
+      "clips_packed": 3,
+      "max_strip_dim": 530,
+      "clipped_edge_pixels": 20
+    }
+  ]
+}

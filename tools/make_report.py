@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JOURNALS = ROOT / "tools" / "journals"
 REPORTS = JOURNALS / "reports"
 LAST_REPORT = JOURNALS / "last_report.md"
-M0_REPORT = REPORTS / "M0_report.md"
+M1_REPORT = REPORTS / "M1_report.md"
 STAGE_CACHE = JOURNALS / "_last_run_stages.json"
 
 
@@ -70,7 +70,7 @@ def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     lines: List[str] = [
-        "# DEAD WEIGHT — Milestone 0 Verification Report",
+        "# DEAD WEIGHT — Milestone 1 Verification Report",
         "",
         f"- **Generated:** `{now}`",
         f"- **Overall Result:** **{'PASS' if overall_ok else 'FAIL'}**",
@@ -108,8 +108,8 @@ def main() -> int:
 
     report_md = "\n".join(lines)
     LAST_REPORT.write_text(report_md, encoding="utf-8")
-    M0_REPORT.write_text(report_md, encoding="utf-8")
-    print(f"[make_report] Wrote {LAST_REPORT.relative_to(ROOT).as_posix()} and {M0_REPORT.relative_to(ROOT).as_posix()}")
+    M1_REPORT.write_text(report_md, encoding="utf-8")
+    print(f"[make_report] Wrote {LAST_REPORT.relative_to(ROOT).as_posix()} and {M1_REPORT.relative_to(ROOT).as_posix()}")
     return 0
 
 

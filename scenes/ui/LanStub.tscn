@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/StubScreen.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaMargin.gd" id="3_safe"]
+[ext_resource type="FontFile" path="res://assets/fonts/DW_IronStencil.ttf" id="4_stencil"]
+
+[node name="LanStub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.07, 0.09, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_safe")
+
+[node name="VBox" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="SafeArea/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_stencil")
+theme_override_font_sizes/font_size = 40
+text = "PLAY LAN // M3 STUB"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="SafeArea/VBox"]
+layout_mode = 2
+text = "Live ENet lockstep & room-code discovery arrive in Milestone 3."
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="SafeArea/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="SafeArea/VBox/Footer"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "BACK TO TITLE"

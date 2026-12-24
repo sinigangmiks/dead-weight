@@ -1,0 +1,394 @@
+{
+  "build": "balanced",
+  "cell_size": [
+    128,
+    128
+  ],
+  "padding": 2,
+  "extrude": 1,
+  "palette_count": 17,
+  "outline_index": 1,
+  "expected_floor_py": 112,
+  "target_core_height_px": 96.0,
+  "max_foot_drift_px": 0.0,
+  "clips": {
+    "idle": {
+      "strip_file": "balanced_idle_strip.png",
+      "strip_size": [
+        530,
+        134
+      ],
+      "frame_count": 4,
+      "cols": 4,
+      "rows": 1,
+      "step_x": 132,
+      "step_y": 132,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 0,
+          "region": [
+            3,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 71.2,
+              "sub_y": 25.0
+            },
+            "lead_fist": {
+              "sub_x": 96.0,
+              "sub_y": 39.0
+            },
+            "rear_fist": {
+              "sub_x": 83.0,
+              "sub_y": 35.0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "source_frame": 1,
+          "region": [
+            135,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 72.2,
+              "sub_y": 26.5
+            },
+            "lead_fist": {
+              "sub_x": 98.3,
+              "sub_y": 42.0
+            },
+            "rear_fist": {
+              "sub_x": 83.8,
+              "sub_y": 38.0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "source_frame": 2,
+          "region": [
+            267,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 72.8,
+              "sub_y": 27.5
+            },
+            "lead_fist": {
+              "sub_x": 99.2,
+              "sub_y": 44.0
+            },
+            "rear_fist": {
+              "sub_x": 84.2,
+              "sub_y": 40.0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "source_frame": 3,
+          "region": [
+            399,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 71.8,
+              "sub_y": 26.0
+            },
+            "lead_fist": {
+              "sub_x": 97.2,
+              "sub_y": 41.0
+            },
+            "rear_fist": {
+              "sub_x": 83.4,
+              "sub_y": 36.0
+            }
+          }
+        }
+      ]
+    },
+    "strike_5L": {
+      "strip_file": "balanced_strike_5L_strip.png",
+      "strip_size": [
+        530,
+        134
+      ],
+      "frame_count": 4,
+      "cols": 4,
+      "rows": 1,
+      "step_x": 132,
+      "step_y": 132,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 0,
+          "region": [
+            3,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 65.5,
+              "sub_y": 26.0
+            },
+            "lead_fist": {
+              "sub_x": 82.0,
+              "sub_y": 42.0
+            },
+            "rear_fist": {
+              "sub_x": 74.0,
+              "sub_y": 36.0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "source_frame": 1,
+          "region": [
+            135,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 82.1,
+              "sub_y": 25.5
+            },
+            "lead_fist": {
+              "sub_x": 127.5,
+              "sub_y": 36.5
+            },
+            "rear_fist": {
+              "sub_x": 85.5,
+              "sub_y": 37.5
+            }
+          }
+        },
+        {
+          "index": 2,
+          "source_frame": 2,
+          "region": [
+            267,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 83.2,
+              "sub_y": 26.0
+            },
+            "lead_fist": {
+              "sub_x": 130.5,
+              "sub_y": 37.5
+            },
+            "rear_fist": {
+              "sub_x": 85.5,
+              "sub_y": 38.5
+            }
+          }
+        },
+        {
+          "index": 3,
+          "source_frame": 3,
+          "region": [
+            399,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 74.6,
+              "sub_y": 25.5
+            },
+            "lead_fist": {
+              "sub_x": 105.0,
+              "sub_y": 39.5
+            },
+            "rear_fist": {
+              "sub_x": 86.0,
+              "sub_y": 35.5
+            }
+          }
+        }
+      ]
+    },
+    "walk": {
+      "strip_file": "balanced_walk_strip.png",
+      "strip_size": [
+        530,
+        134
+      ],
+      "frame_count": 4,
+      "cols": 4,
+      "rows": 1,
+      "step_x": 132,
+      "step_y": 132,
+      "frames": [
+        {
+          "index": 0,
+          "source_frame": 0,
+          "region": [
+            3,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 73.1,
+              "sub_y": 25.5
+            },
+            "lead_fist": {
+              "sub_x": 98.5,
+              "sub_y": 39.5
+            },
+            "rear_fist": {
+              "sub_x": 84.5,
+              "sub_y": 35.5
+            }
+          }
+        },
+        {
+          "index": 1,
+          "source_frame": 1,
+          "region": [
+            135,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 71.9,
+              "sub_y": 27.0
+            },
+            "lead_fist": {
+              "sub_x": 96.0,
+              "sub_y": 41.0
+            },
+            "rear_fist": {
+              "sub_x": 83.5,
+              "sub_y": 37.0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "source_frame": 2,
+          "region": [
+            267,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 73.5,
+              "sub_y": 25.5
+            },
+            "lead_fist": {
+              "sub_x": 99.8,
+              "sub_y": 39.5
+            },
+            "rear_fist": {
+              "sub_x": 84.8,
+              "sub_y": 35.5
+            }
+          }
+        },
+        {
+          "index": 3,
+          "source_frame": 3,
+          "region": [
+            399,
+            3,
+            128,
+            128
+          ],
+          "sockets": {
+            "foot_anchor": {
+              "sub_x": 58.0,
+              "sub_y": 112.0
+            },
+            "head": {
+              "sub_x": 71.9,
+              "sub_y": 27.0
+            },
+            "lead_fist": {
+              "sub_x": 96.5,
+              "sub_y": 41.0
+            },
+            "rear_fist": {
+              "sub_x": 83.5,
+              "sub_y": 37.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

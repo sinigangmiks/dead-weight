@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gh4m7iie28li"
-path="res://.godot/imported/font_specimen_proof.png-6e5165c8027fb0b0df09ebef1ff36f38.ctex"
+uid="uid://kcjoeo6m080e"
+path="res://.godot/imported/title_yard.webp-e0312120a271712e462a314d5fd0e5b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tools/asset_catalog/font_specimen_proof.png"
-dest_files=["res://.godot/imported/font_specimen_proof.png-6e5165c8027fb0b0df09ebef1ff36f38.ctex"]
+source_file="res://assets/loading/title_yard.webp"
+dest_files=["res://.godot/imported/title_yard.webp-e0312120a271712e462a314d5fd0e5b8.ctex"]
 
 [params]
 
