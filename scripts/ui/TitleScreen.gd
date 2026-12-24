@@ -27,7 +27,14 @@ const SOCKETS_JSON_PATH: String = "res://assets/sprites/verified/balanced/socket
 @onready var info_modal: PanelContainer = $InfoModal
 @onready var modal_title: Label = $InfoModal/VBox/Header/ModalTitle
 @onready var modal_body: Label = $InfoModal/VBox/Scroll/ModalBody
+@onready var modal_touch_btn: Button = $InfoModal/VBox/Footer/TouchControlsButton
 @onready var modal_close_btn: Button = $InfoModal/VBox/Footer/CloseButton
+@onready var m2_launcher_modal: PanelContainer = $M2LauncherModal
+@onready var free_practice_btn: Button = $M2LauncherModal/VBox/FreePracticeBtn
+@onready var tutorial_btn: Button = $M2LauncherModal/VBox/TutorialBtn
+@onready var cpu_spar_btn: Button = $M2LauncherModal/VBox/CpuSparBtn
+@onready var replays_btn: Button = $M2LauncherModal/VBox/ReplaysBtn
+@onready var close_launcher_btn: Button = $M2LauncherModal/VBox/CloseLauncherBtn
 
 var _fighter_idx: int = 0
 var _is_p2_mirror: bool = false
@@ -107,9 +114,17 @@ func _wire_buttons() -> void:
 		AudioManager.play_sfx("ui_confirm")
 		TransitionManager.transition_to("res://scenes/ui/LockerStub.tscn", TransitionManager.MODE_LOCKER)
 	)
-	practice_btn.pressed.connect(func() -> void:
+	practice_btn.pressed.connect(_open_m2_launcher)
+	free_practice_btn.pressed.connect(func() -> void: _launch_combat_mode("FREE_PRACTICE", false))
+	tutorial_btn.pressed.connect(func() -> void: _launch_combat_mode("TUTORIAL", false))
+	cpu_spar_btn.pressed.connect(func() -> void: _launch_combat_mode("CPU_SPAR", false))
+	replays_btn.pressed.connect(func() -> void: _launch_combat_mode("FREE_PRACTICE", true))
+	close_launcher_btn.pressed.connect(_close_modal)
+	modal_touch_btn.pressed.connect(func() -> void:
 		AudioManager.play_sfx("ui_confirm")
-		TransitionManager.transition_to("res://scenes/ui/PracticeStub.tscn", TransitionManager.MODE_PRACTICE)
+		_close_modal()
+		TouchLayoutEditor.return_scene_path = "res://scenes/ui/TitleScreen.tscn"
+		TransitionManager.transition_to("res://scenes/combat/TouchLayoutEditor.tscn", TransitionManager.MODE_PRACTICE)
 	)
 	mixtape_btn.pressed.connect(_open_mixtape_modal)
 	settings_btn.pressed.connect(_open_settings_modal)
@@ -190,7 +205,21 @@ func _open_settings_modal() -> void:
 		SettingsManager.music_vol * 100.0,
 		SettingsManager.sfx_vol * 100.0,
 	]
-	_show_modal("SETTINGS", text)
+	_show_modal("SETTINGS", text, true)
+
+
+func _open_m2_launcher() -> void:
+	AudioManager.play_sfx("ui_tap")
+	info_modal.visible = false
+	modal_dimmer.visible = true
+	m2_launcher_modal.visible = true
+
+
+func _launch_combat_mode(mode_name: String, open_replays: bool) -> void:
+	AudioManager.play_sfx("ui_confirm")
+	_close_modal()
+	CombatScene.pending_config = {"mode": mode_name, "open_replays": open_replays}
+	TransitionManager.transition_to("res://scenes/combat/CombatScene.tscn", TransitionManager.MODE_PRACTICE)
 
 
 func _open_updates_modal() -> void:
@@ -202,9 +231,11 @@ func _open_updates_modal() -> void:
 	])
 
 
-func _show_modal(title: String, body: String) -> void:
+func _show_modal(title: String, body: String, show_touch_btn: bool = false) -> void:
 	modal_title.text = title
 	modal_body.text = body
+	modal_touch_btn.visible = show_touch_btn
+	m2_launcher_modal.visible = false
 	modal_dimmer.visible = true
 	info_modal.visible = true
 
@@ -212,3 +243,5 @@ func _show_modal(title: String, body: String) -> void:
 func _close_modal() -> void:
 	modal_dimmer.visible = false
 	info_modal.visible = false
+	m2_launcher_modal.visible = false
+	modal_touch_btn.visible = false

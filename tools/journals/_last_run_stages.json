@@ -1,19 +1,22 @@
 {
   "overall_ok": true,
   "orphan_node_count": "0",
-  "runtime_assert_count": "68",
+  "runtime_assert_count": "106",
+  "schema_hash": "0x06B83D4E",
+  "det_600f_hash": "0xFFF68AFF",
+  "replay_1800f_hash": "0xD64A3412",
   "stages": [
     {
       "label": "Stage 0: Asset Sync",
       "ok": true,
       "detail": "PASS (0.1s)",
-      "tail": "[sync_assets] OK: tracks=0 copied=0 transcoded=0 licenses=0 indexed=21 manifest=assets/music/albums/manifest.json\n"
+      "tail": "[sync_assets] OK: tracks=0 copied=0 transcoded=0 licenses=0 indexed=41 manifest=assets/music/albums/manifest.json\n"
     },
     {
       "label": "Stage 1: Godot Import",
       "ok": true,
       "detail": "PASS (2.6s)",
-      "tail": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
+      "tail": "[   0% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | Started Scanning actions... (6 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | bg_far.png\u001b[39m\u001b[0m\n[  14% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | bg_mid.png\u001b[39m\u001b[0m\n[  28% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | bg_sky.png\u001b[39m\u001b[0m\n[  42% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | crowd_strip.png\u001b[39m\u001b[0m\n[  57% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | fg_bumper.png\u001b[39m\u001b[0m\n[  71% ] \u001b[90m\u001b[1m_update_scan_actions\u001b[22m | floor_bay.png\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1m_update_scan_actions\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Started (Re)Importing Assets (1 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Preparing files to reimport...\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Executing pre-reimport operations...\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | bg_mid.png\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mreimport\u001b[22m | Finalizing Asset Import...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Started (Re)Importing Assets (1 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mreimport\u001b[22m | Executing post-reimport operations...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mreimport\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
     },
     {
       "label": "Stage 2: Godot Check-Only",
@@ -24,14 +27,14 @@
     {
       "label": "Stage 3: Headless Smoke Test",
       "ok": true,
-      "detail": "PASS (0.6s)",
-      "tail": "[PASS] Font loads: res://assets/fonts/DW_IronStencil.ttf\n[PASS] Font loads: res://assets/fonts/DW_ImpactPixel.ttf\n[PASS] Font loads: res://assets/fonts/DW_LedgerUI.ttf\n[PASS] Icon loads: res://icon.png\n[PASS] Icon loads: res://assets/ui/icon_192.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_fg.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_bg.png\n[PASS] Icon loads: res://assets/ui/icon_monochrome.png\n[PASS] SFX WAV count == 30\n[PASS] All SFX WAVs load as AudioStreamWAV\n[PASS] Data JSON parses: res://data/roster.json\n[PASS] Data JSON parses: res://data/ledger_files.json\n[PASS] Data JSON parses: res://data/perks.json\n[PASS] Data JSON parses: res://data/progression.json\n[PASS] Data JSON parses: res://data/ultimates.json\n[PASS] Data JSON parses: res://data/arenas/balen_abu_yard.json\n[PASS] Data JSON parses: res://data/moves/dirty_boxing.json\n[PASS] Data JSON parses: res://data/moves/kickboxing.json\n[PASS] Data JSON parses: res://data/moves/martial_arts.json\n[PASS] Data JSON parses: res://data/moves/streetfighting.json\n[PASS] Data JSON parses: res://data/moves/wrestling.json\nASSERT_COUNT=68\nORPHAN_NODE_COUNT=0\n[PASS] Zero orphan nodes\nSMOKE_TEST: PASS (69 assertions)\n"
+      "detail": "PASS (1.0s)",
+      "tail": "[PASS] ReplayViewer nodes present @ 1600x720\n[PASS] TouchLayoutEditor SafeArea pad_t >= 44 @ 1600x720\n[PASS] Font loads: res://assets/fonts/DW_IronStencil.ttf\n[PASS] Font loads: res://assets/fonts/DW_ImpactPixel.ttf\n[PASS] Font loads: res://assets/fonts/DW_LedgerUI.ttf\n[PASS] Icon loads: res://icon.png\n[PASS] Icon loads: res://assets/ui/icon_192.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_fg.png\n[PASS] Icon loads: res://assets/ui/icon_adaptive_bg.png\n[PASS] Icon loads: res://assets/ui/icon_monochrome.png\n[PASS] Data JSON parses: res://data/roster.json\n[PASS] Data JSON parses: res://data/ledger_files.json\n[PASS] Data JSON parses: res://data/perks.json\n[PASS] Data JSON parses: res://data/progression.json\n[PASS] Data JSON parses: res://data/ultimates.json\n[PASS] Data JSON parses: res://data/arenas/balen_abu_yard.json\n[PASS] Data JSON parses: res://data/moves/dirty_boxing.json\n[PASS] Data JSON parses: res://data/moves/kickboxing.json\n[PASS] Data JSON parses: res://data/moves/martial_arts.json\n[PASS] Data JSON parses: res://data/moves/streetfighting.json\n[PASS] Data JSON parses: res://data/moves/wrestling.json\nASSERT_COUNT=106\nORPHAN_NODE_COUNT=0\n[PASS] Zero orphan nodes\nSMOKE_TEST: PASS (107 assertions)\n"
     },
     {
       "label": "Stage 4: Static Project Audit",
       "ok": true,
-      "detail": "PASS (0.3s)",
-      "tail": "[verify_sprites] OK: 3 verified sprite(s) passed | proof=tools/asset_catalog/palette_roster_proof.png\n[audit_project] PASS: version=0.1.0 wavs=30 data_json=11 addons=empty guardrails=OK\n"
+      "detail": "PASS (0.4s)",
+      "tail": "[verify_sprites] OK: 3 verified sprite(s) passed | proof=tools/asset_catalog/palette_roster_proof.png\n[audit_project] PASS: version=0.2.0 wavs=30 data_json=11 addons=empty guardrails=OK\n"
     }
   ]
 }

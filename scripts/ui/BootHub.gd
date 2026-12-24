@@ -20,6 +20,7 @@ extends Control
 @onready var overlay_mode_btn: Button = $SettingsModal/VBox/Scroll/Content/OverlayModeButton
 @onready var tier_btn: Button = $SettingsModal/VBox/Scroll/Content/TierButton
 @onready var shake_toggle_btn: Button = $SettingsModal/VBox/Scroll/Content/ShakeToggleButton
+@onready var touch_controls_btn: Button = $SettingsModal/VBox/Scroll/Content/TouchControlsButton
 @onready var test_hit_btn: Button = $SettingsModal/VBox/Scroll/Content/FeelRow/TestHitButton
 @onready var test_shake_btn: Button = $SettingsModal/VBox/Scroll/Content/FeelRow/TestShakeButton
 
@@ -48,6 +49,7 @@ func _ready() -> void:
 	overlay_mode_btn.pressed.connect(_on_cycle_overlay_mode)
 	tier_btn.pressed.connect(_on_cycle_tier)
 	shake_toggle_btn.pressed.connect(_on_toggle_shake)
+	touch_controls_btn.pressed.connect(_on_open_touch_controls)
 	test_hit_btn.pressed.connect(_on_test_hit)
 	test_shake_btn.pressed.connect(_on_test_shake)
 
@@ -170,6 +172,13 @@ func _on_toggle_shake() -> void:
 	AudioManager.play_sfx("ui_tap")
 	SettingsManager.set_value("reduced_screen_shake", not SettingsManager.reduced_screen_shake)
 	_sync_settings_labels()
+
+
+func _on_open_touch_controls() -> void:
+	AudioManager.play_sfx("ui_confirm")
+	_close_modals()
+	TouchLayoutEditor.return_scene_path = "res://scenes/ui/BootHub.tscn"
+	TransitionManager.transition_to("res://scenes/combat/TouchLayoutEditor.tscn", TransitionManager.MODE_PRACTICE)
 
 
 func _on_test_hit() -> void:

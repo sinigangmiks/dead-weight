@@ -103,7 +103,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.59, 0.65, 1)
 theme_override_font_sizes/font_size = 14
-text = "v0.1.0"
+text = "v0.2.0"
 horizontal_alignment = 1
 
 [node name="ModalDimmer" type="ColorRect" parent="."]
@@ -168,6 +168,11 @@ text = "GRAPHICS TIER: BALANCED"
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "REDUCED SHAKE: OFF"
+
+[node name="TouchControlsButton" type="Button" parent="SettingsModal/VBox/Scroll/Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "TOUCH CONTROLS"
 
 [node name="FeelRow" type="HBoxContainer" parent="SettingsModal/VBox/Scroll/Content"]
 layout_mode = 2

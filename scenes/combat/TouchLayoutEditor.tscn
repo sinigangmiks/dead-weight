@@ -1,0 +1,91 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/combat/TouchLayoutEditor.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/combat/TouchControls.gd" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaMargin.gd" id="4_safe"]
+
+[node name="TouchLayoutEditor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.07, 0.09, 0.92)
+
+[node name="TouchPreview" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_touch")
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -120.0
+offset_right = 260.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "DRAG D-PAD, BUTTON CLUSTER, OR FINISHER"
+horizontal_alignment = 1
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 112.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("4_safe")
+
+[node name="TopBar" type="HBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ScaleLabel" type="Label" parent="SafeArea/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SCALE 1.00x (62px)"
+
+[node name="ScaleDownButton" type="Button" parent="SafeArea/TopBar"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+text = "-"
+
+[node name="ScaleUpButton" type="Button" parent="SafeArea/TopBar"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+text = "+"
+
+[node name="ResetButton" type="Button" parent="SafeArea/TopBar"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "RESET"
+
+[node name="SaveBackButton" type="Button" parent="SafeArea/TopBar"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "SAVE & BACK"

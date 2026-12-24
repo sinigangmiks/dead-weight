@@ -1,0 +1,321 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/CombatScene.gd" id="1_scene"]
+[ext_resource type="PackedScene" path="res://scenes/combat/ArenaView.tscn" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/combat/CombatHUD.tscn" id="3_hud"]
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="4_theme"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaMargin.gd" id="5_safe"]
+[ext_resource type="Script" path="res://scripts/combat/TouchControls.gd" id="6_touch"]
+[ext_resource type="Script" path="res://scripts/combat/FrameMeter.gd" id="7_fm"]
+[ext_resource type="Script" path="res://scripts/combat/InputHistory.gd" id="8_ih"]
+[ext_resource type="Texture2D" path="res://assets/ui/modal_frame.png" id="9_modal"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_modal"]
+texture = ExtResource("9_modal")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[node name="CombatScene" type="Node"]
+script = ExtResource("1_scene")
+
+[node name="ArenaView" parent="." instance=ExtResource("2_arena")]
+
+[node name="CombatHUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="TouchControls" type="Control" parent="UiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("6_touch")
+
+[node name="SafeArea" type="MarginContainer" parent="UiLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("5_safe")
+
+[node name="UiRoot" type="Control" parent="UiLayer/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopStrip" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -456.0
+offset_top = 86.0
+offset_bottom = 134.0
+grow_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="LabToggleButton" type="Button" parent="UiLayer/SafeArea/UiRoot/TopStrip"]
+custom_minimum_size = Vector2(78, 48)
+layout_mode = 2
+text = "LAB"
+
+[node name="ModeButton" type="Button" parent="UiLayer/SafeArea/UiRoot/TopStrip"]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "FREE PRACTICE"
+
+[node name="ReplaysButton" type="Button" parent="UiLayer/SafeArea/UiRoot/TopStrip"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "REPLAYS"
+
+[node name="ExitButton" type="Button" parent="UiLayer/SafeArea/UiRoot/TopStrip"]
+custom_minimum_size = Vector2(88, 48)
+layout_mode = 2
+text = "EXIT"
+
+[node name="InputHistoryHost" type="Control" parent="UiLayer/SafeArea/UiRoot"]
+layout_mode = 0
+offset_top = 92.0
+offset_right = 150.0
+offset_bottom = 292.0
+mouse_filter = 2
+script = ExtResource("8_ih")
+
+[node name="FrameMeterHost" type="Control" parent="UiLayer/SafeArea/UiRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -132.0
+offset_right = 230.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("7_fm")
+
+[node name="LabPanel" type="PanelContainer" parent="UiLayer/SafeArea/UiRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 142.0
+offset_bottom = 440.0
+grow_horizontal = 0
+
+[node name="LabVBox" type="VBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PosRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+
+[node name="ResetPosButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/PosRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RESET POS (C/W/CR)"
+
+[node name="StateRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SaveStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SAVE 272B"
+
+[node name="LoadStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LOAD 272B"
+
+[node name="ToggleRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BoxesButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BOXES: OFF"
+
+[node name="RefillButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "REFILL: ON"
+
+[node name="DummyRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DummyModeButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DUMMY: STAND"
+
+[node name="LanDelayButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow"]
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+text = "LAN: 0F"
+
+[node name="FooterRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TouchEditButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TOUCH CONTROLS"
+
+[node name="CpuTierButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CPU: STREET"
+
+[node name="LabStatus" type="Label" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "READY"
+clip_text = true
+
+[node name="TutorialPanel" type="PanelContainer" parent="UiLayer/SafeArea/UiRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -290.0
+offset_top = 142.0
+offset_right = 290.0
+offset_bottom = 224.0
+grow_horizontal = 2
+
+[node name="TutVBox" type="VBoxContainer" parent="UiLayer/SafeArea/UiRoot/TutorialPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TutorialTitle" type="Label" parent="UiLayer/SafeArea/UiRoot/TutorialPanel/TutVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.34, 1)
+text = "DRILL 1/5"
+horizontal_alignment = 1
+
+[node name="TutorialHint" type="Label" parent="UiLayer/SafeArea/UiRoot/TutorialPanel/TutVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ReplayBar" type="PanelContainer" parent="UiLayer/SafeArea/UiRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -194.0
+offset_right = 310.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RepRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/ReplayBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PauseButton" type="Button" parent="UiLayer/SafeArea/UiRoot/ReplayBar/RepRow"]
+custom_minimum_size = Vector2(90, 44)
+layout_mode = 2
+text = "PLAY/II"
+
+[node name="StepButton" type="Button" parent="UiLayer/SafeArea/UiRoot/ReplayBar/RepRow"]
+custom_minimum_size = Vector2(72, 44)
+layout_mode = 2
+text = "+1F"
+
+[node name="CpJumpButton" type="Button" parent="UiLayer/SafeArea/UiRoot/ReplayBar/RepRow"]
+custom_minimum_size = Vector2(76, 44)
+layout_mode = 2
+text = "CP"
+
+[node name="TakeoverButton" type="Button" parent="UiLayer/SafeArea/UiRoot/ReplayBar/RepRow"]
+custom_minimum_size = Vector2(126, 44)
+layout_mode = 2
+text = "TAKEOVER"
+
+[node name="ReplayStatus" type="Label" parent="UiLayer/SafeArea/UiRoot/ReplayBar/RepRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "F 0 / 0"
+horizontal_alignment = 2
+
+[node name="ReplayModal" type="PanelContainer" parent="UiLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_modal")
+
+[node name="VBox" type="VBoxContainer" parent="UiLayer/ReplayModal"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="UiLayer/ReplayModal/VBox"]
+layout_mode = 2
+text = "SAVED .DWREP REPLAYS (5 RECENT + 3 PINNED)"
+
+[node name="Scroll" type="ScrollContainer" parent="UiLayer/ReplayModal/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListVBox" type="VBoxContainer" parent="UiLayer/ReplayModal/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Footer" type="HBoxContainer" parent="UiLayer/ReplayModal/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseReplayModalButton" type="Button" parent="UiLayer/ReplayModal/VBox/Footer"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "CLOSE"

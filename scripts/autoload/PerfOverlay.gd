@@ -31,7 +31,7 @@ class _SparklineControl extends Control:
 	var sample_count: int = 0
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(180.0, 34.0)
+		custom_minimum_size = Vector2(248.0, 34.0)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
@@ -112,7 +112,7 @@ func _reposition_panel() -> void:
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_panel.offset_top = maxf(GameProportions.SAFE_TOP_MIN_PX, _pad_top)
 	_panel.offset_right = -maxf(8.0, _pad_right)
-	_panel.offset_left = -210.0
+	_panel.offset_left = -278.0
 
 
 func apply_safe_area(pad_top: float, pad_right: float = 16.0) -> void:
@@ -139,6 +139,10 @@ func get_mode() -> String:
 
 func get_sample_count() -> int:
 	return _filled
+
+
+func get_label_text() -> String:
+	return _label.text if _label != null else ""
 
 
 func get_panel_rect() -> Rect2:
@@ -190,8 +194,17 @@ func _refresh_text() -> void:
 	if _mode == MODE_COMPACT:
 		_label.text = "%.0f FPS | %.1f ms | %s" % [fps, avg_ms, AdaptivePerfManager.current_tier]
 	else:
-		_label.text = "FPS %.0f | 1%% %.0f | %.1f/%.1f ms\nJANK >20:%d >33:%d | %s" % [
-			fps, low_1_fps, avg_ms, peak_ms, _jank_20_count, _jank_33_count, AdaptivePerfManager.current_tier
+		var draw_calls: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		var obj_count: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
+		var vram_mb: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0
+		var mem_info: Dictionary = OS.get_memory_info()
+		var free_bytes: float = float(mem_info.get("free", mem_info.get("available", 0)))
+		if free_bytes <= 0.0:
+			free_bytes = float(mem_info.get("available", 0))
+		var free_ram_mb: float = free_bytes / 1048576.0
+		_label.text = "FPS %.0f | 1%% %.0f | %.1f/%.1f ms\nJANK >20:%d >33:%d | %s\nDC %d | OBJ %d | VRAM %.1f MB\nFREE RAM %.0f MB" % [
+			fps, low_1_fps, avg_ms, peak_ms, _jank_20_count, _jank_33_count, AdaptivePerfManager.current_tier,
+			draw_calls, obj_count, vram_mb, free_ram_mb
 		]
 	if _graph != null and _mode == MODE_FULL:
 		_graph.points_ms = _samples_ms

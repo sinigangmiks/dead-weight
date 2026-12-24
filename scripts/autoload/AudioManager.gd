@@ -9,6 +9,41 @@ const BUS_MUSIC: String = "Music"
 const BUS_SFX: String = "SFX"
 const SFX_VOICES: int = 6
 
+# Explicit 30-cue list so Android exported PCKs preload every mono PCM WAV
+# without relying on DirAccess returning unremapped *.wav filenames.
+const SFX_CUES: Array[String] = [
+	"whiff_light",
+	"whiff_heavy",
+	"hit_light_1",
+	"hit_light_2",
+	"hit_light_3",
+	"hit_mid_1",
+	"hit_mid_2",
+	"hit_mid_3",
+	"hit_heavy_1",
+	"hit_heavy_2",
+	"hit_heavy_3",
+	"hit_counter",
+	"block_light",
+	"block_heavy",
+	"guard_break",
+	"parry_reversal",
+	"backdash_scuff",
+	"clinch_grab",
+	"throw_tech",
+	"body_slam",
+	"wall_splat",
+	"crowd_shove",
+	"ko_drop",
+	"ui_tap",
+	"ui_confirm",
+	"ui_back",
+	"ui_error",
+	"tape_insert",
+	"tape_eject",
+	"match_bell",
+]
+
 var _sfx_pool: Dictionary = {}
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _sfx_voice_idx: int = 0
@@ -64,19 +99,12 @@ func _ensure_buses() -> void:
 
 func _preload_sfx_pool() -> void:
 	_sfx_pool.clear()
-	var da: DirAccess = DirAccess.open(SFX_DIR)
-	if da == null:
-		return
-	da.list_dir_begin()
-	var fname: String = da.get_next()
-	while not fname.is_empty():
-		if not da.current_is_dir() and fname.ends_with(".wav"):
-			var cue: String = fname.trim_suffix(".wav")
-			var stream: Resource = load("%s/%s" % [SFX_DIR, fname])
+	for cue: String in SFX_CUES:
+		var path: String = "%s/%s.wav" % [SFX_DIR, cue]
+		if ResourceLoader.exists(path):
+			var stream: Resource = load(path)
 			if stream is AudioStreamWAV:
 				_sfx_pool[cue] = stream
-		fname = da.get_next()
-	da.list_dir_end()
 
 
 func _load_manifest() -> void:

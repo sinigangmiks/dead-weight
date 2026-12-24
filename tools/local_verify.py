@@ -44,7 +44,7 @@ def resolve_godot() -> Optional[Path]:
     return None
 
 
-def run_step(label: str, cmd: List[str], scan_errors: bool, timeout_sec: int = 240) -> Tuple[bool, str, str]:
+def run_step(label: str, cmd: List[str], scan_errors: bool, timeout_sec: int = 240) -> Tuple[bool, str, str, str]:
     print(f"\n=== [{label}] ===")
     print("CMD:", " ".join(cmd))
     t0 = time.monotonic()
@@ -71,24 +71,25 @@ def run_step(label: str, cmd: List[str], scan_errors: bool, timeout_sec: int = 2
             proc.kill()
             proc.wait()
             elapsed = time.monotonic() - t0
-            return False, f"TIMEOUT after {elapsed:.1f}s", "".join(lines[-25:])
+            return False, f"TIMEOUT after {elapsed:.1f}s", "".join(lines[-25:]), "".join(lines)
     except FileNotFoundError as exc:
-        return False, f"Executable not found: {exc}", ""
+        return False, f"Executable not found: {exc}", "", ""
     except Exception as exc:
-        return False, f"Exception: {exc}", ""
+        return False, f"Exception: {exc}", "", ""
 
     elapsed = time.monotonic() - t0
+    full_out = "".join(lines)
     tail = "".join(lines[-25:])
     err_hits = [ln.strip() for ln in lines if ERR_PATTERN.search(ln)]
     warn_hits = [ln.strip() for ln in lines if WARN_PATTERN.search(ln)]
 
     if rc != 0:
-        return False, f"EXIT {rc} ({elapsed:.1f}s)", tail
+        return False, f"EXIT {rc} ({elapsed:.1f}s)", tail, full_out
     if scan_errors and err_hits:
-        return False, f"{len(err_hits)} script/parse/shader error(s) ({elapsed:.1f}s): {err_hits[0]}", tail
+        return False, f"{len(err_hits)} script/parse/shader error(s) ({elapsed:.1f}s): {err_hits[0]}", tail, full_out
     if warn_hits:
-        return True, f"PASS ({elapsed:.1f}s, {len(warn_hits)} warning/leak line(s))", tail
-    return True, f"PASS ({elapsed:.1f}s)", tail
+        return True, f"PASS ({elapsed:.1f}s, {len(warn_hits)} warning/leak line(s))", tail, full_out
+    return True, f"PASS ({elapsed:.1f}s)", tail, full_out
 
 
 def main() -> int:
@@ -110,17 +111,29 @@ def main() -> int:
     overall_ok = True
     orphan_count = "unknown"
     runtime_assert_count = "unknown"
+    schema_hash = "unknown"
+    det_600f_hash = "unknown"
+    replay_1800f_hash = "unknown"
 
     for label, cmd, scan_err, timeout_sec in steps:
-        ok, detail, tail = run_step(label, cmd, scan_errors=scan_err, timeout_sec=timeout_sec)
+        ok, detail, tail, full_out = run_step(label, cmd, scan_errors=scan_err, timeout_sec=timeout_sec)
         recorded.append({"label": label, "ok": ok, "detail": detail, "tail": tail})
         if "Smoke Test" in label:
-            m_orph = re.search(r"ORPHAN_NODE_COUNT=(\d+)", tail)
+            m_orph = re.search(r"ORPHAN_NODE_COUNT=(\d+)", full_out)
             if m_orph:
                 orphan_count = m_orph.group(1)
-            m_ass = re.search(r"ASSERT_COUNT=(\d+)", tail)
+            m_ass = re.search(r"ASSERT_COUNT=(\d+)", full_out)
             if m_ass:
                 runtime_assert_count = m_ass.group(1)
+            m_sc = re.search(r"SCHEMA_HASH=(0x[0-9A-Fa-f]+)", full_out)
+            if m_sc:
+                schema_hash = m_sc.group(1)
+            m_d6 = re.search(r"DET_600F_HASH=(0x[0-9A-Fa-f]+)", full_out)
+            if m_d6:
+                det_600f_hash = m_d6.group(1)
+            m_r18 = re.search(r"REPLAY_1800F_HASH=(0x[0-9A-Fa-f]+)", full_out)
+            if m_r18:
+                replay_1800f_hash = m_r18.group(1)
         if not ok:
             overall_ok = False
             print(f"\nSTEP FAILED -> {label}: {detail}")
@@ -131,6 +144,9 @@ def main() -> int:
             "overall_ok": overall_ok,
             "orphan_node_count": orphan_count,
             "runtime_assert_count": runtime_assert_count,
+            "schema_hash": schema_hash,
+            "det_600f_hash": det_600f_hash,
+            "replay_1800f_hash": replay_1800f_hash,
             "stages": recorded,
         }, indent=2),
         encoding="utf-8",

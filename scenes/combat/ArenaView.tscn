@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ArenaView.gd" id="1_arena"]
+[ext_resource type="Script" path="res://scripts/combat/ArenaCamera.gd" id="2_cam"]
+
+[node name="ArenaView" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="BgSky" type="Sprite2D" parent="."]
+z_index = 0
+z_as_relative = false
+texture_filter = 1
+
+[node name="BgFar" type="Sprite2D" parent="."]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+
+[node name="BgMid" type="Sprite2D" parent="."]
+z_index = 4
+z_as_relative = false
+texture_filter = 1
+
+[node name="CrowdStrip" type="Sprite2D" parent="."]
+z_index = 6
+z_as_relative = false
+texture_filter = 1
+
+[node name="FloorBay" type="Sprite2D" parent="."]
+z_index = 8
+z_as_relative = false
+texture_filter = 1
+
+[node name="P1Sprite" type="Sprite2D" parent="."]
+z_index = 20
+z_as_relative = false
+texture_filter = 1
+
+[node name="P2Sprite" type="Sprite2D" parent="."]
+z_index = 21
+z_as_relative = false
+texture_filter = 1
+
+[node name="FgBumper" type="Sprite2D" parent="."]
+z_index = 40
+z_as_relative = false
+texture_filter = 1
+
+[node name="CalloutLabel" type="Label" parent="."]
+visible = false
+z_index = 36
+z_as_relative = false
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="ArenaCamera" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("2_cam")

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JOURNALS = ROOT / "tools" / "journals"
 REPORTS = JOURNALS / "reports"
 LAST_REPORT = JOURNALS / "last_report.md"
-M1_REPORT = REPORTS / "M1_report.md"
+M2_REPORT = REPORTS / "M2_report.md"
 STAGE_CACHE = JOURNALS / "_last_run_stages.json"
 
 
@@ -57,12 +57,18 @@ def main() -> int:
     overall_ok = True
     orphan_count = "unknown"
     runtime_asserts = "unknown"
+    schema_hash = "unknown"
+    det_600f_hash = "unknown"
+    replay_1800f_hash = "unknown"
     if STAGE_CACHE.is_file():
         data = json.loads(STAGE_CACHE.read_text(encoding="utf-8"))
         stages = data.get("stages", [])
         overall_ok = bool(data.get("overall_ok", False))
         orphan_count = str(data.get("orphan_node_count", "unknown"))
         runtime_asserts = str(data.get("runtime_assert_count", "unknown"))
+        schema_hash = str(data.get("schema_hash", "unknown"))
+        det_600f_hash = str(data.get("det_600f_hash", "unknown"))
+        replay_1800f_hash = str(data.get("replay_1800f_hash", "unknown"))
 
     static_asserts = count_smoke_asserts()
     assets_bytes, assets_files = total_assets_bytes()
@@ -70,13 +76,16 @@ def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     lines: List[str] = [
-        "# DEAD WEIGHT — Milestone 1 Verification Report",
+        "# DEAD WEIGHT — Milestone 2 Verification Report",
         "",
         f"- **Generated:** `{now}`",
         f"- **Overall Result:** **{'PASS' if overall_ok else 'FAIL'}**",
         f"- **`smoke_test.gd` `_assert()` calls (static):** `{static_asserts}`",
         f"- **`smoke_test.gd` assertions executed (runtime):** `{runtime_asserts}`",
         f"- **`ORPHAN_NODE_COUNT`:** `{orphan_count}`",
+        f"- **`SCHEMA_HASH`:** `{schema_hash}`",
+        f"- **`DET_600F_HASH`:** `{det_600f_hash}`",
+        f"- **`REPLAY_1800F_HASH`:** `{replay_1800f_hash}`",
         f"- **`assets/` total size:** `{assets_bytes:,}` bytes (`{assets_mb:.2f}` MB across `{assets_files}` files)",
         "",
         "## Stage Summary",
@@ -108,8 +117,8 @@ def main() -> int:
 
     report_md = "\n".join(lines)
     LAST_REPORT.write_text(report_md, encoding="utf-8")
-    M1_REPORT.write_text(report_md, encoding="utf-8")
-    print(f"[make_report] Wrote {LAST_REPORT.relative_to(ROOT).as_posix()} and {M1_REPORT.relative_to(ROOT).as_posix()}")
+    M2_REPORT.write_text(report_md, encoding="utf-8")
+    print(f"[make_report] Wrote {LAST_REPORT.relative_to(ROOT).as_posix()} and {M2_REPORT.relative_to(ROOT).as_posix()}")
     return 0
 
 

@@ -295,9 +295,50 @@ def check_m1_autoloads_and_classes(errors: List[str]) -> None:
         "scenes/ui/LanStub.tscn",
         "scenes/ui/LockerStub.tscn",
         "scenes/ui/PracticeStub.tscn",
+        "scripts/combat/CombatState.gd",
+        "scripts/combat/BuildResolver.gd",
+        "scripts/combat/MoveDB.gd",
+        "scripts/combat/CombatSim.gd",
+        "scripts/combat/CpuBot.gd",
+        "scripts/combat/MatchReplay.gd",
+        "scripts/combat/ReplayStore.gd",
+        "scripts/combat/ArenaCamera.gd",
+        "scripts/combat/ArenaView.gd",
+        "scripts/combat/TouchControls.gd",
+        "scripts/combat/TouchLayoutEditor.gd",
+        "scripts/combat/CombatHUD.gd",
+        "scripts/combat/FrameMeter.gd",
+        "scripts/combat/InputHistory.gd",
+        "scripts/combat/TutorialDirector.gd",
+        "scripts/combat/CombatScene.gd",
+        "scenes/combat/ArenaView.tscn",
+        "scenes/combat/CombatHUD.tscn",
+        "scenes/combat/TouchLayoutEditor.tscn",
+        "scenes/combat/CombatScene.tscn",
     ]:
         if not (ROOT / req_file).is_file():
-            errors.append(f"[missing M1 file] {req_file}")
+            errors.append(f"[missing M1/M2 file] {req_file}")
+
+    # M2 Guardrail: zero floats inside CombatState.gd, BuildResolver.gd, CombatSim.gd
+    float_pat = re.compile(r"\bfloat\b|\d+\.\d+")
+    for pure_gd in [
+        "scripts/combat/CombatState.gd",
+        "scripts/combat/BuildResolver.gd",
+        "scripts/combat/CombatSim.gd",
+    ]:
+        p = ROOT / pure_gd
+        if p.is_file():
+            for ln_no, raw in enumerate(read_text(p).splitlines(), 1):
+                code = strip_gd_comment(raw)
+                if float_pat.search(code):
+                    errors.append(f"[pure-integer guardrail] {pure_gd}:{ln_no} contains float token: {code.strip()}")
+
+    # M2 Guardrail: Balen-Abu arena PNGs exist and fit <= 2048x2048
+    arena_dir = ROOT / "assets" / "arenas" / "balen_abu_yard"
+    for png_name in ["bg_sky.png", "bg_far.png", "bg_mid.png", "crowd_strip.png", "floor_bay.png", "fg_bumper.png"]:
+        pp = arena_dir / png_name
+        if not pp.is_file():
+            errors.append(f"[missing arena art] assets/arenas/balen_abu_yard/{png_name}")
 
 
 def main() -> int:

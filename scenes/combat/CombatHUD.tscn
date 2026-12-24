@@ -1,0 +1,185 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/main_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/combat/CombatHUD.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/SafeAreaMargin.gd" id="3_safe"]
+
+[node name="CombatHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("2_hud")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("3_safe")
+
+[node name="HudRoot" type="Control" parent="SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopRow" type="HBoxContainer" parent="SafeArea/HudRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="P1Block" type="VBoxContainer" parent="SafeArea/HudRoot/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="P1Header" type="HBoxContainer" parent="SafeArea/HudRoot/TopRow/P1Block"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="P1Name" type="Label" parent="SafeArea/HudRoot/TopRow/P1Block/P1Header"]
+layout_mode = 2
+text = "DATU"
+
+[node name="P1Rounds" type="Label" parent="SafeArea/HudRoot/TopRow/P1Block/P1Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
+text = "○○"
+horizontal_alignment = 2
+
+[node name="P1HpBar" type="ProgressBar" parent="SafeArea/HudRoot/TopRow/P1Block"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="P1GuardBar" type="ProgressBar" parent="SafeArea/HudRoot/TopRow/P1Block"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="TimerPanel" type="PanelContainer" parent="SafeArea/HudRoot/TopRow"]
+custom_minimum_size = Vector2(88, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="SafeArea/HudRoot/TopRow/TimerPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 30
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P2Block" type="VBoxContainer" parent="SafeArea/HudRoot/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="P2Header" type="HBoxContainer" parent="SafeArea/HudRoot/TopRow/P2Block"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="P2Rounds" type="Label" parent="SafeArea/HudRoot/TopRow/P2Block/P2Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.45, 0.86, 0.96, 1)
+text = "○○"
+
+[node name="P2Name" type="Label" parent="SafeArea/HudRoot/TopRow/P2Block/P2Header"]
+layout_mode = 2
+text = "BRAGA"
+
+[node name="P2HpBar" type="ProgressBar" parent="SafeArea/HudRoot/TopRow/P2Block"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="P2GuardBar" type="ProgressBar" parent="SafeArea/HudRoot/TopRow/P2Block"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="ComboRow" type="HBoxContainer" parent="SafeArea/HudRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 92.0
+offset_bottom = 176.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="P1ComboLabel" type="Label" parent="SafeArea/HudRoot/ComboRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.72, 0.30, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="P2ComboLabel" type="Label" parent="SafeArea/HudRoot/ComboRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.45, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+
+[node name="HypeApron" type="PanelContainer" parent="SafeArea/HudRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -64.0
+offset_right = 210.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ApronVBox" type="VBoxContainer" parent="SafeArea/HudRoot/HypeApron"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ModeStatusLabel" type="Label" parent="SafeArea/HudRoot/HypeApron/ApronVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "FREE PRACTICE // HYPE"
+horizontal_alignment = 1
+
+[node name="HypeBarsRow" type="HBoxContainer" parent="SafeArea/HudRoot/HypeApron/ApronVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="P1HypeBar" type="ProgressBar" parent="SafeArea/HudRoot/HypeApron/ApronVBox/HypeBarsRow"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+fill_mode = 1
+show_percentage = false
+
+[node name="P2HypeBar" type="ProgressBar" parent="SafeArea/HudRoot/HypeApron/ApronVBox/HypeBarsRow"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+show_percentage = false
