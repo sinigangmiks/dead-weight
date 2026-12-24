@@ -9,7 +9,7 @@
   "palette_count": 17,
   "outline_index": 1,
   "expected_floor_py": 112,
-  "target_core_height_px": 96.0,
+  "target_core_height_px": 94.0,
   "max_foot_drift_px": 0.0,
   "clips": {
     "block": {
@@ -35,24 +35,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 65.65,
-              "sub_y": 27.48,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 87.02,
-              "sub_y": 28.26,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 51.82,
-              "sub_y": 44.06,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -67,24 +51,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
               "sub_x": 64.0,
-              "sub_y": 29.13,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 87.02,
-              "sub_y": 28.26,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 50.58,
-              "sub_y": 45.3,
-              "front_of_torso": true
+              "sub_y": 112.0
             }
           }
         },
@@ -99,24 +67,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 64.41,
-              "sub_y": 28.72,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 87.02,
-              "sub_y": 28.26,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 50.89,
-              "sub_y": 44.99,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -131,24 +83,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 66.06,
-              "sub_y": 27.07,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 87.02,
-              "sub_y": 28.26,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 52.13,
-              "sub_y": 43.75,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -177,24 +113,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 55.85,
-              "sub_y": 27.53,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 61.11,
-              "sub_y": 42.71,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 45.73,
-              "sub_y": 44.01,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -209,24 +129,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 50.58,
-              "sub_y": 28.61,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 57.08,
-              "sub_y": 42.71,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 42.32,
-              "sub_y": 44.78,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -241,24 +145,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 56.72,
-              "sub_y": 27.35,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 61.78,
-              "sub_y": 42.71,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 46.3,
-              "sub_y": 43.88,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -273,24 +161,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 63.74,
-              "sub_y": 25.9,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 67.15,
-              "sub_y": 42.71,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 50.84,
-              "sub_y": 42.84,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -319,24 +191,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 93.21,
-              "sub_y": 41.17,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 53.68,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -351,24 +207,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 26.43,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 94.01,
-              "sub_y": 43.16,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 54.19,
-              "sub_y": 43.57,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -383,24 +223,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 27.6,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 94.66,
-              "sub_y": 44.79,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 54.61,
-              "sub_y": 44.69,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -415,24 +239,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 26.17,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 93.86,
-              "sub_y": 42.8,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 54.1,
-              "sub_y": 43.32,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -461,24 +269,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 65.03,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 78.76,
-              "sub_y": 39.62,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 49.03,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -493,24 +285,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 74.79,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 69.0,
-              "sub_y": 39.62,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 62.55,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -525,24 +301,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 75.87,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 67.41,
-              "sub_y": 39.62,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 64.0,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -557,24 +317,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 71.07,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 74.45,
-              "sub_y": 39.62,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 57.6,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -603,24 +347,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 67.14,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 92.06,
-              "sub_y": 40.51,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 52.52,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -635,24 +363,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 62.55,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 86.71,
-              "sub_y": 37.45,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 47.17,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -667,24 +379,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 61.94,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 85.99,
-              "sub_y": 37.04,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 46.45,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -699,24 +395,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 65.65,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 90.32,
-              "sub_y": 39.51,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 50.79,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -745,24 +425,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.81,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 100.83,
-              "sub_y": 40.94,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 54.7,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -777,24 +441,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 71.04,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 122.38,
-              "sub_y": 40.2,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 58.04,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -809,24 +457,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 71.23,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 124.18,
-              "sub_y": 40.13,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 58.32,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 56.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -841,24 +473,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 69.43,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 106.82,
-              "sub_y": 40.73,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 55.63,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }
@@ -887,24 +503,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 93.21,
-              "sub_y": 41.17,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 53.68,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -919,24 +519,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 90.12,
-              "sub_y": 41.17,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 53.68,
-              "sub_y": 40.55,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -951,24 +535,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 93.21,
-              "sub_y": 41.17,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 53.68,
-              "sub_y": 42.2,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         },
@@ -983,24 +551,8 @@
           ],
           "sockets": {
             "foot_anchor": {
-              "sub_x": 60.9,
-              "sub_y": 112.0,
-              "front_of_torso": true
-            },
-            "head": {
-              "sub_x": 68.13,
-              "sub_y": 25.0,
-              "front_of_torso": true
-            },
-            "hand": {
-              "sub_x": 96.31,
-              "sub_y": 41.17,
-              "front_of_torso": true
-            },
-            "back": {
-              "sub_x": 53.68,
-              "sub_y": 40.55,
-              "front_of_torso": true
+              "sub_x": 64.0,
+              "sub_y": 112.0
             }
           }
         }

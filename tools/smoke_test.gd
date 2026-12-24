@@ -81,8 +81,8 @@ func _assert(cond: bool, label: String, detail: String = "") -> void:
 func _run_all() -> void:
 	# 1. Core config & proportions
 	_assert(AppConfig.PACKAGE_ID == "com.xendo.deadweight", "AppConfig.PACKAGE_ID matches")
-	_assert(AppConfig.APP_VERSION == "0.2.0", "AppConfig.APP_VERSION == 0.2.0")
-	_assert(AppConfig.VERSION_CODE == 200, "AppConfig.VERSION_CODE == 200")
+	_assert(AppConfig.APP_VERSION == "0.2.1", "AppConfig.APP_VERSION == 0.2.1")
+	_assert(AppConfig.VERSION_CODE == 201, "AppConfig.VERSION_CODE == 201")
 	_assert(GameProportions.VIEWPORT_W == 1280 and GameProportions.VIEWPORT_H == 720, "Viewport 1280x720")
 	_assert(is_equal_approx(GameProportions.FLOOR_Y, 610.0), "FLOOR_Y == 610.0")
 

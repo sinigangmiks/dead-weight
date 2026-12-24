@@ -9,32 +9,32 @@
     {
       "label": "Stage 0: Asset Sync",
       "ok": true,
-      "detail": "PASS (0.3s)",
+      "detail": "PASS (0.1s)",
       "tail": "[sync_assets] OK: tracks=0 copied=0 transcoded=0 licenses=0 indexed=41 manifest=assets/music/albums/manifest.json\n"
     },
     {
       "label": "Stage 1: Godot Import",
       "ok": true,
-      "detail": "PASS (7.6s)",
-      "tail": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
+      "detail": "PASS (2.6s)",
+      "tail": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Reopening scenes...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading central editor layout...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading plugin window layout...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Editor layout ready.\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
     },
     {
       "label": "Stage 2: Godot Check-Only",
       "ok": true,
-      "detail": "PASS (1.2s, 2 warning/leak line(s))",
+      "detail": "PASS (0.4s, 2 warning/leak line(s))",
       "tail": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).\n   at: cleanup (core/object/object.cpp:2609)\nERROR: 1 resources still in use at exit (run with --verbose for details).\n   at: clear (core/io/resource.cpp:822)\n"
     },
     {
       "label": "Stage 3: Headless Smoke Test",
       "ok": true,
-      "detail": "PASS (4.2s)",
+      "detail": "PASS (1.2s)",
       "tail": "[PASS] Upgraded art asset loads: res://assets/ui/touch_atlas.png\n[PASS] Upgraded art asset loads: res://assets/sprites/fx/combat_fx_strip.png\n[PASS] Upgraded art asset loads: res://assets/ui/portraits/datu.png\n[PASS] Upgraded art asset loads: res://assets/ui/portraits/braga.png\n[PASS] Upgraded art asset loads: res://assets/ui/portraits/blank.png\n[PASS] Upgraded art asset loads: res://assets/loading/boot_yard.webp\n[PASS] Upgraded art asset loads: res://assets/loading/title_yard.webp\n[PASS] Upgraded art asset loads: res://assets/loading/vs_concrete.webp\n[PASS] Upgraded art asset loads: res://assets/loading/practice_lab.webp\n[PASS] Upgraded art asset loads: res://assets/loading/locker_bay.webp\n[PASS] Data JSON parses: res://data/roster.json\n[PASS] Data JSON parses: res://data/ledger_files.json\n[PASS] Data JSON parses: res://data/perks.json\n[PASS] Data JSON parses: res://data/progression.json\n[PASS] Data JSON parses: res://data/ultimates.json\n[PASS] Data JSON parses: res://data/arenas/balen_abu_yard.json\n[PASS] Data JSON parses: res://data/moves/dirty_boxing.json\n[PASS] Data JSON parses: res://data/moves/kickboxing.json\n[PASS] Data JSON parses: res://data/moves/martial_arts.json\n[PASS] Data JSON parses: res://data/moves/streetfighting.json\n[PASS] Data JSON parses: res://data/moves/wrestling.json\nASSERT_COUNT=120\nORPHAN_NODE_COUNT=0\n[PASS] Zero orphan nodes\nSMOKE_TEST: PASS (121 assertions)\n"
     },
     {
       "label": "Stage 4: Static Project Audit",
       "ok": true,
-      "detail": "PASS (0.8s)",
-      "tail": "[verify_sprites] OK: 21 verified sprite(s) passed | proof=tools/asset_catalog/palette_roster_proof.png\n[audit_project] PASS: version=0.2.0 wavs=30 data_json=11 addons=allowlist(0) guardrails=OK\n"
+      "detail": "PASS (0.4s)",
+      "tail": "[verify_sprites] OK: 21 verified sprite(s) passed | proof=tools/asset_catalog/palette_roster_proof.png\n[audit_project] PASS: version=0.2.1 wavs=30 data_json=11 addons=allowlist(0) guardrails=OK\n"
     }
   ]
 }

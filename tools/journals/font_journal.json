@@ -5,25 +5,25 @@
     {
       "file": "assets/fonts/DW_IronStencil.ttf",
       "family": "DW IronStencil",
-      "bytes": 10424,
-      "md5": "a698a58fed843dbd3bbf5e8a6ab44585",
-      "glyph_count": 56,
+      "bytes": 10832,
+      "md5": "723aed943c722eaa0d24aaa69180d40a",
+      "glyph_count": 59,
       "license": "Original DEAD WEIGHT Font (Project Owned)"
     },
     {
       "file": "assets/fonts/DW_ImpactPixel.ttf",
       "family": "DW ImpactPixel",
-      "bytes": 11248,
-      "md5": "3c9d2937b37005acd7bb87d2584e952e",
-      "glyph_count": 56,
+      "bytes": 11688,
+      "md5": "1ea883c2a2b65b39543c6c85197e616d",
+      "glyph_count": 59,
       "license": "Original DEAD WEIGHT Font (Project Owned)"
     },
     {
       "file": "assets/fonts/DW_LedgerUI.ttf",
       "family": "DW LedgerUI",
-      "bytes": 10396,
-      "md5": "c84a0960c1f4f875de3bce58a8d9c1e6",
-      "glyph_count": 56,
+      "bytes": 10804,
+      "md5": "12d773e11788d1ac846fba269c0604d7",
+      "glyph_count": 59,
       "license": "Original DEAD WEIGHT Font (Project Owned)"
     }
   ]

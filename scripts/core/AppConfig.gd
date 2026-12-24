@@ -6,8 +6,8 @@ extends RefCounted
 
 const APP_TITLE: String = "DEAD WEIGHT"
 const PACKAGE_ID: String = "com.xendo.deadweight"
-const APP_VERSION: String = "0.2.0"
-const VERSION_CODE: int = 200
+const APP_VERSION: String = "0.2.1"
+const VERSION_CODE: int = 201
 const GODOT_VERSION_LOCK: String = "4.8-stable"
 
 # Public GitHub repository queried by Updater.gd (M1+).

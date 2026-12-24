@@ -6,100 +6,100 @@
       "actor_id": "lean",
       "tier": "fighter_base",
       "core_body_rect": [
-        37,
-        11,
-        64,
-        103
+        20,
+        18,
+        60,
+        95
       ],
-      "foot_anchor_x": 60.9,
+      "foot_anchor_x": 64.0,
       "foot_anchor_y": 112.0,
       "max_clip_foot_drift_px": 0.0,
-      "stance_width_bottom_25pct": 50,
-      "weapon_reach_x": 27,
+      "stance_width_bottom_25pct": 60,
+      "weapon_reach_x": 31,
       "full_clip_rect": [
-        31,
-        11,
-        97,
-        103
+        9,
+        18,
+        102,
+        95
       ],
       "glow_ratio": 0.0,
-      "scale_factor": 2.0,
-      "rendered_h": 206.0,
-      "overhead_y_offset": -216.0,
-      "base_ring_r": 50.0,
+      "scale_factor": 2.0426,
+      "rendered_h": 194.05,
+      "overhead_y_offset": -206.0,
+      "base_ring_r": 61.28,
       "cell_size": [
         128,
         128
       ],
       "clips_packed": 7,
       "max_strip_dim": 530,
-      "clipped_edge_pixels": 43
+      "clipped_edge_pixels": 0
     },
     {
       "actor_id": "balanced",
       "tier": "fighter_base",
       "core_body_rect": [
-        34,
-        13,
-        70,
-        102
+        18,
+        14,
+        62,
+        99
       ],
-      "foot_anchor_x": 60.9,
+      "foot_anchor_x": 64.0,
       "foot_anchor_y": 112.0,
       "max_clip_foot_drift_px": 0.0,
-      "stance_width_bottom_25pct": 56,
-      "weapon_reach_x": 24,
+      "stance_width_bottom_25pct": 62,
+      "weapon_reach_x": 46,
       "full_clip_rect": [
-        29,
+        10,
         13,
-        99,
-        102
+        116,
+        100
       ],
       "glow_ratio": 0.0,
-      "scale_factor": 2.0,
-      "rendered_h": 204.0,
-      "overhead_y_offset": -212.0,
-      "base_ring_r": 56.0,
+      "scale_factor": 1.9592,
+      "rendered_h": 193.96,
+      "overhead_y_offset": -206.0,
+      "base_ring_r": 60.74,
       "cell_size": [
         128,
         128
       ],
       "clips_packed": 7,
       "max_strip_dim": 530,
-      "clipped_edge_pixels": 55
+      "clipped_edge_pixels": 0
     },
     {
       "actor_id": "heavy",
       "tier": "fighter_base",
       "core_body_rect": [
-        31,
-        10,
-        76,
-        105
+        13,
+        9,
+        71,
+        104
       ],
-      "foot_anchor_x": 60.9,
+      "foot_anchor_x": 64.0,
       "foot_anchor_y": 112.0,
       "max_clip_foot_drift_px": 0.0,
-      "stance_width_bottom_25pct": 63,
-      "weapon_reach_x": 21,
+      "stance_width_bottom_25pct": 70,
+      "weapon_reach_x": 28,
       "full_clip_rect": [
-        26,
-        10,
-        102,
+        1,
+        8,
+        111,
         105
       ],
       "glow_ratio": 0.0,
-      "scale_factor": 2.0,
-      "rendered_h": 210.0,
-      "overhead_y_offset": -218.0,
-      "base_ring_r": 63.0,
+      "scale_factor": 1.8824,
+      "rendered_h": 195.77,
+      "overhead_y_offset": -207.9,
+      "base_ring_r": 65.88,
       "cell_size": [
         128,
         128
       ],
       "clips_packed": 7,
       "max_strip_dim": 530,
-      "clipped_edge_pixels": 65
+      "clipped_edge_pixels": 0
     }
   ]
 }
