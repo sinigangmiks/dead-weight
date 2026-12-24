@@ -18,7 +18,7 @@
       }
     },
     "godot-antigravity-mcp": {
-      "enabled": false,
+      "enabled": true,
       "command": "npx",
       "args": [
         "-y",
@@ -26,6 +26,35 @@
       ],
       "env": {
         "GODOT_PROJECT_PATH": "."
+      }
+    },
+    "blender": {
+      "enabled": false,
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ],
+      "env": {
+        "BLENDER_PATH": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe"
+      }
+    },
+    "pixellab": {
+      "enabled": false,
+      "url": "https://api.pixellab.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PIXELLAB_API_TOKEN}"
+      }
+    },
+    "nb2lite-agent": {
+      "enabled": false,
+      "command": "npx",
+      "args": [
+        "-y",
+        "nb2lite-agent-mcp"
+      ],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+        "NB2LITE_API_KEY": "${NB2LITE_API_KEY}"
       }
     }
   }

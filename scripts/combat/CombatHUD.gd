@@ -25,9 +25,15 @@ const IMPACT_FONT: FontFile = preload("res://assets/fonts/DW_ImpactPixel.ttf")
 @onready var p2_hype_bar: ProgressBar = $SafeArea/HudRoot/HypeApron/ApronVBox/HypeBarsRow/P2HypeBar
 @onready var p1_rounds_label: Label = $SafeArea/HudRoot/TopRow/P1Block/P1Header/P1Rounds
 @onready var p2_rounds_label: Label = $SafeArea/HudRoot/TopRow/P2Block/P2Header/P2Rounds
+@onready var p1_portrait_rect: TextureRect = $SafeArea/HudRoot/TopRow/P1PortraitFrame/P1Portrait
+@onready var p2_portrait_rect: TextureRect = $SafeArea/HudRoot/TopRow/P2PortraitFrame/P2Portrait
+@onready var p1_portrait_frame: PanelContainer = $SafeArea/HudRoot/TopRow/P1PortraitFrame
+@onready var p2_portrait_frame: PanelContainer = $SafeArea/HudRoot/TopRow/P2PortraitFrame
+@onready var timer_panel: PanelContainer = $SafeArea/HudRoot/TopRow/TimerPanel
 
 var p1_marker: _MarkerBadge = null
 var p2_marker: _MarkerBadge = null
+var _portrait_cache: Dictionary = {}
 
 
 class _MarkerBadge extends Control:
@@ -74,8 +80,69 @@ func _ready() -> void:
 	_apply_bar_style(p2_guard_bar, Color(0.92, 0.72, 0.26, 1.0), Color(0.10, 0.10, 0.12, 0.88))
 	_apply_bar_style(p1_hype_bar, Color(0.95, 0.68, 0.20, 1.0), Color(0.12, 0.12, 0.14, 0.90))
 	_apply_bar_style(p2_hype_bar, Color(0.32, 0.82, 0.95, 1.0), Color(0.12, 0.12, 0.14, 0.90))
+	_apply_hud_frame_textures()
 	p1_combo_label.text = ""
 	p2_combo_label.text = ""
+
+
+func _apply_hud_frame_textures() -> void:
+	const PORTRAIT_FRAME_PATH: String = "res://assets/ui/hud_portrait_frame.png"
+	const TIMER_FRAME_PATH: String = "res://assets/ui/hud_timer_frame.png"
+	const BAR_FRAME_PATH: String = "res://assets/ui/hud_bar_frame.png"
+	if ResourceLoader.exists(PORTRAIT_FRAME_PATH):
+		var pf_sb: StyleBoxTexture = StyleBoxTexture.new()
+		pf_sb.texture = load(PORTRAIT_FRAME_PATH) as Texture2D
+		pf_sb.texture_margin_left = 6.0
+		pf_sb.texture_margin_top = 6.0
+		pf_sb.texture_margin_right = 6.0
+		pf_sb.texture_margin_bottom = 6.0
+		pf_sb.content_margin_left = 5.0
+		pf_sb.content_margin_top = 5.0
+		pf_sb.content_margin_right = 5.0
+		pf_sb.content_margin_bottom = 5.0
+		if p1_portrait_frame != null:
+			p1_portrait_frame.add_theme_stylebox_override("panel", pf_sb)
+		if p2_portrait_frame != null:
+			p2_portrait_frame.add_theme_stylebox_override("panel", pf_sb)
+	if ResourceLoader.exists(TIMER_FRAME_PATH) and timer_panel != null:
+		var tf_sb: StyleBoxTexture = StyleBoxTexture.new()
+		tf_sb.texture = load(TIMER_FRAME_PATH) as Texture2D
+		tf_sb.texture_margin_left = 10.0
+		tf_sb.texture_margin_top = 8.0
+		tf_sb.texture_margin_right = 10.0
+		tf_sb.texture_margin_bottom = 8.0
+		tf_sb.content_margin_left = 6.0
+		tf_sb.content_margin_top = 4.0
+		tf_sb.content_margin_right = 6.0
+		tf_sb.content_margin_bottom = 4.0
+		timer_panel.add_theme_stylebox_override("panel", tf_sb)
+	if ResourceLoader.exists(BAR_FRAME_PATH):
+		var bf_sb: StyleBoxTexture = StyleBoxTexture.new()
+		bf_sb.texture = load(BAR_FRAME_PATH) as Texture2D
+		bf_sb.texture_margin_left = 8.0
+		bf_sb.texture_margin_top = 4.0
+		bf_sb.texture_margin_right = 8.0
+		bf_sb.texture_margin_bottom = 4.0
+		bf_sb.content_margin_left = 3.0
+		bf_sb.content_margin_top = 3.0
+		bf_sb.content_margin_right = 3.0
+		bf_sb.content_margin_bottom = 3.0
+		if p1_hp_bar != null:
+			p1_hp_bar.add_theme_stylebox_override("background", bf_sb)
+		if p2_hp_bar != null:
+			p2_hp_bar.add_theme_stylebox_override("background", bf_sb)
+
+
+func _load_portrait(fighter_id: String) -> Texture2D:
+	var key: String = fighter_id.to_lower()
+	if _portrait_cache.has(key):
+		return _portrait_cache[key] as Texture2D
+	var ppath: String = "res://assets/ui/portraits/%s.png" % key
+	if ResourceLoader.exists(ppath):
+		var tex: Texture2D = load(ppath) as Texture2D
+		_portrait_cache[key] = tex
+		return tex
+	return null
 
 
 func _apply_bar_style(bar: ProgressBar, fill_col: Color, bg_col: Color) -> void:
@@ -91,6 +158,12 @@ func _apply_bar_style(bar: ProgressBar, fill_col: Color, bg_col: Color) -> void:
 func set_fighter_names(p1_name: String, p2_name: String) -> void:
 	p1_name_label.text = p1_name.to_upper()
 	p2_name_label.text = p2_name.to_upper()
+	var t1: Texture2D = _load_portrait(p1_name)
+	var t2: Texture2D = _load_portrait(p2_name)
+	if p1_portrait_rect != null and t1 != null:
+		p1_portrait_rect.texture = t1
+	if p2_portrait_rect != null and t2 != null:
+		p2_portrait_rect.texture = t2
 
 
 func set_mode_banner(text: String) -> void:
@@ -136,5 +209,7 @@ func sync_from_sim(sim: CombatSim) -> void:
 	p1_rounds_label.text = "●".repeat(mini(2, sim.p1_rounds_won)) + "○".repeat(maxi(0, 2 - sim.p1_rounds_won))
 	p2_rounds_label.text = "●".repeat(mini(2, sim.p2_rounds_won)) + "○".repeat(maxi(0, 2 - sim.p2_rounds_won))
 
+	p1_combo_label.visible = (sim.p1.combo_count >= 2)
 	p1_combo_label.text = ("%d HITS\n%d DMG" % [sim.p1.combo_count, sim.p1.combo_damage / CombatState.FP]) if sim.p1.combo_count >= 2 else ""
+	p2_combo_label.visible = (sim.p2.combo_count >= 2)
 	p2_combo_label.text = ("%d HITS\n%d DMG" % [sim.p2.combo_count, sim.p2.combo_damage / CombatState.FP]) if sim.p2.combo_count >= 2 else ""

@@ -271,8 +271,21 @@ func _run_all() -> void:
 		var replay_modal: Control = cs_inst.get_node_or_null("UiLayer/ReplayModal") as Control
 		_assert(safe_ui != null and int(safe_ui.call("get_top_margin_px")) >= 44, "CombatScene SafeArea pad_t >= 44 @ %dx%d" % [vp_size.x, vp_size.y])
 		_assert(hud_safe != null and int(hud_safe.call("get_top_margin_px")) >= 44, "CombatHUD SafeArea pad_t >= 44 @ %dx%d" % [vp_size.x, vp_size.y])
-		_assert(lab_panel != null and lab_panel.size.x > 100.0, "PracticeLab layout valid @ %dx%d" % [vp_size.x, vp_size.y])
+		_assert(lab_panel != null and not lab_panel.visible and lab_panel.size.x > 100.0, "PracticeLab starts closed & valid @ %dx%d" % [vp_size.x, vp_size.y])
 		_assert(replay_bar != null and replay_modal != null, "ReplayViewer nodes present @ %dx%d" % [vp_size.x, vp_size.y])
+		if vp_size == Vector2i(1280, 720):
+			var fm_ctrl: Control = cs_inst.get_node_or_null("UiLayer/SafeArea/UiRoot/FrameMeterHost") as Control
+			_assert(fm_ctrl != null and fm_ctrl.get_global_rect().position.y >= 609.0, "FrameMeter docked below FLOOR_Y=610 @ 1280x720", "y=%.1f" % (fm_ctrl.get_global_rect().position.y if fm_ctrl != null else -1.0))
+			if perf_ov != null:
+				var p_lbl: String = str(perf_ov.call("get_label_text"))
+				_assert(not p_lbl.contains("-0 MB"), "PerfOverlay never shows -0 MB", p_lbl)
+				var p_rect: Rect2 = perf_ov.call("get_panel_rect") as Rect2
+				var ts_ctrl: Control = cs_inst.get_node_or_null("UiLayer/SafeArea/UiRoot/TopStrip") as Control
+				var ts_rect: Rect2 = ts_ctrl.get_global_rect() if ts_ctrl != null else Rect2()
+				_assert(not p_rect.intersects(ts_rect), "PerfOverlay clears TopStrip @ 1280x720", "perf=%s topstrip=%s" % [str(p_rect), str(ts_rect)])
+			if lab_panel != null:
+				var l_bot: float = lab_panel.get_global_rect().end.y
+				_assert(l_bot <= 410.0, "LabPanel clears right touch cluster when open @ 1280x720", "bottom=%.1f" % l_bot)
 		vp.remove_child(cs_inst)
 		cs_inst.free()
 
@@ -296,6 +309,19 @@ func _run_all() -> void:
 		_assert(load(fp) is Font, "Font loads: %s" % fp)
 	for ip: String in EXPECTED_ICONS:
 		_assert(load(ip) is Texture2D, "Icon loads: %s" % ip)
+	for ap: String in [
+		"res://assets/ui/touch_atlas.png",
+		"res://assets/sprites/fx/combat_fx_strip.png",
+		"res://assets/ui/portraits/datu.png",
+		"res://assets/ui/portraits/braga.png",
+		"res://assets/ui/portraits/blank.png",
+		"res://assets/loading/boot_yard.webp",
+		"res://assets/loading/title_yard.webp",
+		"res://assets/loading/vs_concrete.webp",
+		"res://assets/loading/practice_lab.webp",
+		"res://assets/loading/locker_bay.webp",
+	]:
+		_assert(load(ap) is Texture2D, "Upgraded art asset loads: %s" % ap)
 	for jp: String in EXPECTED_DATA_JSON:
 		_assert(JSON.parse_string(FileAccess.get_file_as_string(jp)) != null, "Data JSON parses: %s" % jp)
 

@@ -42,15 +42,15 @@ static var pending_config: Dictionary = {}
 @onready var frame_meter: FrameMeter = $UiLayer/SafeArea/UiRoot/FrameMeterHost
 @onready var input_history: InputHistory = $UiLayer/SafeArea/UiRoot/InputHistoryHost
 
-@onready var reset_pos_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/PosRow/ResetPosButton
-@onready var save_state_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow/SaveStateButton
-@onready var load_state_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow/LoadStateButton
-@onready var boxes_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow/BoxesButton
-@onready var dummy_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow/DummyModeButton
-@onready var delay_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow/LanDelayButton
-@onready var refill_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow/RefillButton
-@onready var touch_edit_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow/TouchEditButton
-@onready var tier_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow/CpuTierButton
+@onready var reset_pos_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1/ResetPosButton
+@onready var save_state_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1/SaveStateButton
+@onready var load_state_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1/LoadStateButton
+@onready var boxes_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2/BoxesButton
+@onready var refill_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2/RefillButton
+@onready var delay_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2/LanDelayButton
+@onready var dummy_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3/DummyModeButton
+@onready var tier_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3/CpuTierButton
+@onready var touch_edit_btn: Button = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3/TouchEditButton
 @onready var lab_status: Label = $UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/LabStatus
 
 var move_db: MoveDB = null
@@ -202,7 +202,8 @@ func _start_mode(mode: String, rep: MatchReplay = null) -> void:
 
 func _sync_mode_ui() -> void:
 	mode_btn.text = current_mode.replace("_", " ")
-	lab_panel.visible = (current_mode == MODE_FREE_PRACTICE)
+	# Practice LAB drawer ALWAYS starts closed by default to keep draw calls < 60 and touch cluster unobstructed.
+	lab_panel.visible = false
 	tutorial_panel.visible = (current_mode == MODE_TUTORIAL)
 	replay_bar.visible = (current_mode == MODE_REPLAY)
 	touch_controls.visible = (current_mode != MODE_REPLAY)

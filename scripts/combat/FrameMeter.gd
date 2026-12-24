@@ -13,7 +13,7 @@ var _stats_text: String = "START 0 | ACT 0 | REC 0 | ADV +0"
 
 
 func _init() -> void:
-	custom_minimum_size = Vector2(460.0, 56.0)
+	custom_minimum_size = Vector2(460.0, 40.0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_p1_tags.resize(SLOTS)
 	_p2_tags.resize(SLOTS)
@@ -59,8 +59,8 @@ func _tag_color(tag: int) -> Color:
 
 func _draw() -> void:
 	var w: float = maxf(200.0, size.x)
-	draw_rect(Rect2(0.0, 0.0, w, size.y), Color(0.05, 0.06, 0.08, 0.86), true)
-	draw_rect(Rect2(0.0, 0.0, w, size.y), Color(0.68, 0.50, 0.22, 0.75), false, 1.0)
+	draw_rect(Rect2(0.0, 0.0, w, size.y), Color(0.05, 0.06, 0.08, 0.88), true)
+	draw_rect(Rect2(0.0, 0.0, w, size.y), Color(0.77, 0.52, 0.17, 0.80), false, 1.0)
 	var cell_w: float = (w - 12.0) / float(SLOTS)
 	var start_idx: int = (_write_idx - _active_count + SLOTS) % SLOTS
 	for i: int in range(SLOTS):
@@ -71,8 +71,8 @@ func _draw() -> void:
 			t1 = _p1_tags[ri]
 			t2 = _p2_tags[ri]
 		var rx: float = 6.0 + float(i) * cell_w
-		draw_rect(Rect2(rx, 20.0, maxf(2.0, cell_w - 1.5), 14.0), _tag_color(t1), true)
-		draw_rect(Rect2(rx, 36.0, maxf(2.0, cell_w - 1.5), 14.0), _tag_color(t2), true)
+		draw_rect(Rect2(rx, 15.0, maxf(2.0, cell_w - 1.5), 10.0), _tag_color(t1), true)
+		draw_rect(Rect2(rx, 27.0, maxf(2.0, cell_w - 1.5), 10.0), _tag_color(t2), true)
 	var font: Font = get_theme_font("font")
 	if font != null:
-		draw_string(font, Vector2(8.0, 15.0), _stats_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.94, 0.90, 0.82, 1.0))
+		draw_string(font, Vector2(8.0, 12.0), _stats_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.94, 0.90, 0.82, 1.0))

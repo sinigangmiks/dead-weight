@@ -78,18 +78,21 @@ def generate_palette_roster_proof() -> bool:
     if not fighters:
         return False
 
-    # Load starter idle cell from balanced strip if packed
-    idle_cell = None
-    sock_path = SPRITES_DIR / "balanced" / "sockets.json"
-    if sock_path.is_file():
+    # Load per-build idle cells (lean / balanced / heavy) so all 10 fighters display their real build!
+    build_idle_cells = {}
+    for b_name in ("lean", "balanced", "heavy"):
+        sock_path = SPRITES_DIR / b_name / "sockets.json"
+        if not sock_path.is_file():
+            continue
         sock = json.loads(sock_path.read_text(encoding="utf-8"))
         idle_clip = sock.get("clips", {}).get("idle")
         if idle_clip:
-            strip_path = SPRITES_DIR / "balanced" / idle_clip["strip_file"]
+            strip_path = SPRITES_DIR / b_name / idle_clip["strip_file"]
             if strip_path.is_file():
                 fx, fy, fw, fh = idle_clip["frames"][0]["region"]
                 with Image.open(strip_path) as st_im:
-                    idle_cell = st_im.convert("RGBA").crop((fx, fy, fx + fw, fy + fh))
+                    build_idle_cells[b_name] = st_im.convert("RGBA").crop((fx, fy, fx + fw, fy + fh))
+    fallback_cell = build_idle_cells.get("balanced") or (next(iter(build_idle_cells.values())) if build_idle_cells else None)
 
     cols = 5
     rows = (len(fighters) + cols - 1) // cols
@@ -133,10 +136,11 @@ def generate_palette_roster_proof() -> bool:
 
         p1_lut = [hex_to_rgb(c) for c in f["palette_17_hex"]]
         p2_lut = make_p2_mirror_lut(p1_lut)
+        b_cell = build_idle_cells.get(str(f.get("body_build", "balanced")).lower(), fallback_cell)
 
-        if idle_cell is not None:
-            p1_sp = colorize(idle_cell, p1_lut)
-            p2_sp = colorize(idle_cell, p2_lut).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if b_cell is not None:
+            p1_sp = colorize(b_cell, p1_lut)
+            p2_sp = colorize(b_cell, p2_lut).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             canvas.alpha_composite(p1_sp, (x0 + 4, y0 + 30))
             canvas.alpha_composite(p2_sp, (x0 + 132, y0 + 30))
         draw.text((x0 + 50, y0 + 158), "P1", fill=(224, 109, 74, 255), font=f_sm)

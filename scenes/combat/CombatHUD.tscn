@@ -17,6 +17,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_theme")
 script = ExtResource("3_safe")
+bottom_pad_px = 6.0
 
 [node name="HudRoot" type="Control" parent="SafeArea"]
 layout_mode = 2
@@ -26,10 +27,23 @@ mouse_filter = 2
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 78.0
+offset_bottom = 72.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
+
+[node name="P1PortraitFrame" type="PanelContainer" parent="SafeArea/HudRoot/TopRow"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="P1Portrait" type="TextureRect" parent="SafeArea/HudRoot/TopRow/P1PortraitFrame"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture_filter = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="P1Block" type="VBoxContainer" parent="SafeArea/HudRoot/TopRow"]
 layout_mode = 2
@@ -117,6 +131,20 @@ value = 100.0
 fill_mode = 1
 show_percentage = false
 
+[node name="P2PortraitFrame" type="PanelContainer" parent="SafeArea/HudRoot/TopRow"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="P2Portrait" type="TextureRect" parent="SafeArea/HudRoot/TopRow/P2PortraitFrame"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture_filter = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
 [node name="ComboRow" type="HBoxContainer" parent="SafeArea/HudRoot"]
 layout_mode = 1
 anchors_preset = 10
@@ -147,7 +175,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -210.0
-offset_top = -64.0
+offset_top = -50.0
 offset_right = 210.0
 grow_horizontal = 2
 grow_vertical = 0

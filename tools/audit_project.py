@@ -9,7 +9,7 @@ Enforces every guardrail in docs/GAME_BLUEPRINT.md:
   4. Banned APIs: GPUParticles2D, OS.alert(, PointLight2D, hint_screen_texture, SCREEN_TEXTURE
   5. Standalone string literal statements in .gd (Godot 4.8 GH-121833 guardrail)
   6. Combat WAV .import compress/mode=0 (overrides Godot 4.8 QOA default)
-  7. addons/ empty at runtime & no journals/proofs inside assets/
+  7. addons/ restricted to explicit ALLOWED_ADDONS allowlist (bans VirtualJoystick, GPUParticles2D, OS.alert()) & no journals/proofs inside assets/
   8. All res:// paths in active code/scenes/configs resolve to real files
   9. All data/*.json files parse cleanly
  10. Invokes verify_sprites.py for assets/sprites/verified/
@@ -57,6 +57,21 @@ REQUIRED_CLASS_NAMES = [
     "GameProportions",
     "SafeAreaMargin",
 ]
+
+# Vetted GLES3-safe shader/tooling plugins permitted inside addons/.
+# Conflicting VirtualJoystick addons and GPUParticles2D/OS.alert() usage remain banned.
+ALLOWED_ADDONS = {
+    "pixel_sprite_fx_lite",
+    "godot_antigravity_mcp",
+}
+
+BANNED_ADDON_NAME_TOKENS = (
+    "virtualjoystick",
+    "virtual_joystick",
+    "touch_joystick",
+    "mobile_joystick",
+    "joystick_plugin",
+)
 
 FORBIDDEN_IN_PERF_OVERLAY = [
     "MEMORY_STATIC",
@@ -222,12 +237,33 @@ def check_wav_imports(errors: List[str]) -> int:
     return len(wavs)
 
 
-def check_hygiene(errors: List[str]) -> None:
+def check_hygiene(errors: List[str]) -> int:
     addons = ROOT / "addons"
+    allowed_count = 0
     if addons.is_dir():
-        entries = [p for p in addons.rglob("*") if p.is_file() and p.name != ".gitkeep"]
-        if entries:
-            errors.append(f"[addons not empty] found {len(entries)} file(s) in addons/")
+        addon_dirs = sorted([d for d in addons.iterdir() if d.is_dir()])
+        root_stray = [p for p in addons.iterdir() if p.is_file() and p.name != ".gitkeep"]
+        for rf in root_stray:
+            errors.append(f"[addon root file] unexpected file in addons/: {rel_posix(rf)}")
+        for ad in addon_dirs:
+            name_low = ad.name.lower()
+            if any(tok in name_low for tok in BANNED_ADDON_NAME_TOKENS):
+                errors.append(f"[banned addon] addons/{ad.name}/ conflicts with built-in TouchControls")
+                continue
+            if name_low not in ALLOWED_ADDONS:
+                errors.append(f"[unvetted addon] addons/{ad.name}/ is not in ALLOWED_ADDONS ({sorted(ALLOWED_ADDONS)})")
+                continue
+            allowed_count += 1
+            for f in sorted(ad.rglob("*")):
+                if f.is_file() and f.suffix in {".gd", ".tscn", ".tres", ".gdshader"}:
+                    ftxt = read_text(f)
+                    for ln_no, raw in enumerate(ftxt.splitlines(), 1):
+                        code = strip_gd_comment(raw) if f.suffix == ".gd" else (
+                            re.sub(r"//.*", "", raw) if f.suffix == ".gdshader" else raw
+                        )
+                        for tok, reason in FORBIDDEN_GLOBAL_TOKENS:
+                            if tok in code:
+                                errors.append(f"[addon banned token] {rel_posix(f)}:{ln_no} '{tok}' ({reason})")
 
     assets = ROOT / "assets"
     if assets.is_dir():
@@ -242,6 +278,7 @@ def check_hygiene(errors: List[str]) -> None:
         stray_imports = sorted(tools_dir.rglob("*.import"))
         for imp in stray_imports:
             errors.append(f"[stray import in tools/] {rel_posix(imp)}")
+    return allowed_count
 
 
 def check_data_json(errors: List[str]) -> int:
@@ -349,7 +386,7 @@ def main() -> int:
     check_scripts_and_scenes(errors)
     check_m1_autoloads_and_classes(errors)
     wav_count = check_wav_imports(errors)
-    check_hygiene(errors)
+    allowed_addons_count = check_hygiene(errors)
     json_count = check_data_json(errors)
 
     # Also invoke verify_sprites.py
@@ -369,7 +406,7 @@ def main() -> int:
 
     print(
         f"[audit_project] PASS: version={pg_ver} wavs={wav_count} "
-        f"data_json={json_count} addons=empty guardrails=OK"
+        f"data_json={json_count} addons=allowlist({allowed_addons_count}) guardrails=OK"
     )
     return 0
 

@@ -5,8 +5,7 @@ extends Control
 ## and sticky modal headers/footers strictly outside ScrollContainer.
 
 const LUT_SHADER: Shader = preload("res://assets/shaders/fighter_lut.gdshader")
-const IDLE_STRIP_TEX: Texture2D = preload("res://assets/sprites/verified/balanced/balanced_idle_strip.png")
-const SOCKETS_JSON_PATH: String = "res://assets/sprites/verified/balanced/sockets.json"
+const BUILDS: Array[String] = ["lean", "balanced", "heavy"]
 
 @onready var profile_badge_label: Label = $SafeArea/Root/TopBar/ProfileBadge/BadgeMargin/ProfileBadgeLabel
 @onready var fighter_sprite: Sprite2D = $FighterPreviewAnchor/FighterSprite
@@ -38,6 +37,8 @@ const SOCKETS_JSON_PATH: String = "res://assets/sprites/verified/balanced/socket
 
 var _fighter_idx: int = 0
 var _is_p2_mirror: bool = false
+var _build_tex: Dictionary = {}
+var _build_regions: Dictionary = {}
 var _frame_regions: Array[Rect2] = []
 var _anim_idx: int = 0
 var _anim_timer: float = 0.0
@@ -79,26 +80,33 @@ func _setup_fighter_preview() -> void:
 	_lut_mat.set_shader_parameter("flash_amount", 0.0)
 	_lut_mat.set_shader_parameter("flash_color", Color.WHITE)
 	fighter_sprite.material = _lut_mat
-	fighter_sprite.texture = IDLE_STRIP_TEX
 	fighter_sprite.region_enabled = true
 	fighter_sprite.scale = Vector2(float(GameProportions.FIGHTER_SCALE), float(GameProportions.FIGHTER_SCALE))
 	fighter_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-	_frame_regions.clear()
-	if FileAccess.file_exists(SOCKETS_JSON_PATH):
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SOCKETS_JSON_PATH))
-		if parsed is Dictionary:
-			var clips: Dictionary = (parsed as Dictionary).get("clips", {}) as Dictionary
-			var idle_clip: Dictionary = clips.get("idle", {}) as Dictionary
-			var frames: Array = idle_clip.get("frames", []) as Array
-			for fm: Variant in frames:
-				if fm is Dictionary:
-					var reg: Array = (fm as Dictionary).get("region", []) as Array
-					if reg.size() == 4:
-						_frame_regions.append(Rect2(float(reg[0]), float(reg[1]), float(reg[2]), float(reg[3])))
-	if _frame_regions.is_empty():
-		_frame_regions.append(Rect2(3.0, 3.0, float(GameProportions.FIGHTER_CELL_PX), float(GameProportions.FIGHTER_CELL_PX)))
-	fighter_sprite.region_rect = _frame_regions[0]
+	_build_tex.clear()
+	_build_regions.clear()
+	for bname: String in BUILDS:
+		var sp_path: String = "res://assets/sprites/verified/%s/sockets.json" % bname
+		var regs: Array[Rect2] = []
+		if FileAccess.file_exists(sp_path):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(sp_path))
+			if parsed is Dictionary:
+				var clips: Dictionary = (parsed as Dictionary).get("clips", {}) as Dictionary
+				var idle_clip: Dictionary = clips.get("idle", {}) as Dictionary
+				var strip_file: String = str(idle_clip.get("strip_file", ""))
+				var strip_path: String = "res://assets/sprites/verified/%s/%s" % [bname, strip_file]
+				if not strip_file.is_empty() and ResourceLoader.exists(strip_path):
+					_build_tex[bname] = load(strip_path) as Texture2D
+				for fm: Variant in (idle_clip.get("frames", []) as Array):
+					if fm is Dictionary:
+						var reg: Array = (fm as Dictionary).get("region", []) as Array
+						if reg.size() == 4:
+							regs.append(Rect2(float(reg[0]), float(reg[1]), float(reg[2]), float(reg[3])))
+		if regs.is_empty():
+			regs.append(Rect2(3.0, 3.0, float(GameProportions.FIGHTER_CELL_PX), float(GameProportions.FIGHTER_CELL_PX)))
+		_build_regions[bname] = regs
+	_apply_build_strip("balanced")
 
 
 func _wire_buttons() -> void:
@@ -157,6 +165,16 @@ func _toggle_p2_mirror() -> void:
 	_refresh_fighter_preview()
 
 
+func _apply_build_strip(bname: String) -> void:
+	var key: String = bname if _build_tex.has(bname) else "balanced"
+	if _build_tex.has(key):
+		fighter_sprite.texture = _build_tex[key] as Texture2D
+	_frame_regions = _build_regions.get(key, []) as Array[Rect2]
+	if not _frame_regions.is_empty():
+		_anim_idx = _anim_idx % _frame_regions.size()
+		fighter_sprite.region_rect = _frame_regions[_anim_idx]
+
+
 func _refresh_fighter_preview() -> void:
 	var list: Array[Dictionary] = RosterDB.get_fighters()
 	if list.is_empty():
@@ -165,6 +183,8 @@ func _refresh_fighter_preview() -> void:
 		return
 	var f: Dictionary = list[_fighter_idx]
 	var fid: String = str(f.get("id", "datu"))
+	var bname: String = str(f.get("body_build", "balanced")).to_lower()
+	_apply_build_strip(bname)
 	var lut: ImageTexture = RosterDB.get_fighter_lut(fid, _is_p2_mirror)
 	if _lut_mat != null:
 		_lut_mat.set_shader_parameter("palette_lut", lut)

@@ -51,6 +51,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("4_theme")
 script = ExtResource("5_safe")
+bottom_pad_px = 6.0
 
 [node name="UiRoot" type="Control" parent="UiLayer/SafeArea"]
 layout_mode = 2
@@ -103,103 +104,98 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -230.0
-offset_top = -132.0
+offset_top = -98.0
 offset_right = 230.0
-offset_bottom = -76.0
+offset_bottom = -58.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("7_fm")
 
 [node name="LabPanel" type="PanelContainer" parent="UiLayer/SafeArea/UiRoot"]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -336.0
-offset_top = 142.0
-offset_bottom = 440.0
+offset_left = -520.0
+offset_top = 138.0
+offset_right = 0.0
+offset_bottom = 330.0
 grow_horizontal = 0
 
 [node name="LabVBox" type="VBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="PosRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+[node name="Row1" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
 layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="ResetPosButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/PosRow"]
+[node name="ResetPosButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "RESET POS (C/W/CR)"
+text = "RESET POS"
 
-[node name="StateRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="SaveStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow"]
+[node name="SaveStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SAVE 272B"
 
-[node name="LoadStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/StateRow"]
+[node name="LoadStateButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row1"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "LOAD 272B"
 
-[node name="ToggleRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+[node name="Row2" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="BoxesButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow"]
+[node name="BoxesButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "BOXES: OFF"
 
-[node name="RefillButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/ToggleRow"]
+[node name="RefillButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "REFILL: ON"
 
-[node name="DummyRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+[node name="LanDelayButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row2"]
+custom_minimum_size = Vector2(96, 44)
 layout_mode = 2
-theme_override_constants/separation = 6
+text = "LAN: 0F"
 
-[node name="DummyModeButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow"]
+[node name="Row3" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DummyModeButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "DUMMY: STAND"
 
-[node name="LanDelayButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/DummyRow"]
-custom_minimum_size = Vector2(88, 44)
-layout_mode = 2
-text = "LAN: 0F"
-
-[node name="FooterRow" type="HBoxContainer" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="TouchEditButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "TOUCH CONTROLS"
-
-[node name="CpuTierButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/FooterRow"]
+[node name="CpuTierButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CPU: STREET"
 
+[node name="TouchEditButton" type="Button" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox/Row3"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TOUCH"
+
 [node name="LabStatus" type="Label" parent="UiLayer/SafeArea/UiRoot/LabPanel/LabVBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "READY"
 clip_text = true
 
@@ -210,9 +206,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -290.0
-offset_top = 142.0
+offset_top = 166.0
 offset_right = 290.0
-offset_bottom = 224.0
+offset_bottom = 248.0
 grow_horizontal = 2
 
 [node name="TutVBox" type="VBoxContainer" parent="UiLayer/SafeArea/UiRoot/TutorialPanel"]

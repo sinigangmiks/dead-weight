@@ -335,7 +335,14 @@ def generate_lineup_proof(proof_items: List[dict], roster_path: Path, out_path: 
 
 
 def discover_builds(raw_root: Path, filter_arg: str):
-    all_dirs = sorted([d for d in raw_root.iterdir() if d.is_dir() and not d.name.startswith("_")], key=lambda d: (BUILD_SORT_ORDER.get(d.name.lower(), 99), d.name.lower()))
+    all_dirs = sorted(
+        [
+            d for d in raw_root.iterdir()
+            if d.is_dir() and not d.name.startswith("_")
+            and any(c.is_dir() and (c / "sockets.json").is_file() for c in d.iterdir())
+        ],
+        key=lambda d: (BUILD_SORT_ORDER.get(d.name.lower(), 99), d.name.lower()),
+    )
     if filter_arg.strip().upper() == "ALL":
         return all_dirs
     wanted = {b.strip().lower() for b in filter_arg.split(",") if b.strip()}

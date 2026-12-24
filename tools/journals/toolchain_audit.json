@@ -1,52 +1,148 @@
 {
-  "godot": {
-    "path": "C:\\Users\\Neian\\Downloads\\Godot_v4.8-stable_win64.exe\\Godot_v4.8-stable_win64_console.exe",
-    "version": "4.8.stable.official.6b1d9928d"
+  "audit_timestamp": "2026-12-25T00:35:00+08:00",
+  "art_pipeline_ready": true,
+  "hard_check_status": "PASS",
+  "hard_check_reason": "Both built-in image-generator subagent (Nano Banana) AND local Blender 5.3.1 binary are available.",
+  "builtin_tools": {
+    "image_generator_subagent": {
+      "available": true,
+      "provider": "Nano Banana (built-in Antigravity image-generator subagent)",
+      "capabilities": ["text-to-image", "image-editing", "style-anchor-reference"]
+    }
   },
-  "python": {
-    "path": "C:\\Users\\Neian\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-    "version": "3.12.10"
+  "mcp_servers": {
+    "godot-antigravity-mcp": {
+      "available": true,
+      "active_right_now": true,
+      "version": "3.2.1",
+      "editor_bridge_reachable": false,
+      "note": "MCP server is live; Godot Editor ws://127.0.0.1:6572 is closed. ADB detected via Android SDK."
+    },
+    "mcp-for-blender": {
+      "available": false,
+      "active_right_now": false,
+      "reason": "uvx is not installed on PATH; added project-local entry in .agents/mcp_config.json (disabled until uv/uvx installed)."
+    },
+    "pixellab": {
+      "available": false,
+      "active_right_now": false,
+      "reason": "Not active and PIXELLAB_API_TOKEN is unset; added placeholder entry in .agents/mcp_config.json."
+    },
+    "nb2lite-agent": {
+      "available": false,
+      "active_right_now": false,
+      "reason": "Not active and NB2LITE_API_KEY is unset; added placeholder entry in .agents/mcp_config.json."
+    },
+    "context7": {
+      "available": true,
+      "active_right_now": true
+    },
+    "gemini-api-docs": {
+      "available": true,
+      "active_right_now": true
+    }
   },
-  "Pillow": {
-    "installed": true,
-    "version": "12.1.1"
+  "cli_tools": {
+    "blender": {
+      "available": true,
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+      "on_path": false,
+      "version": "5.3.1"
+    },
+    "godot": {
+      "available": true,
+      "path": "C:\\Users\\Neian\\Downloads\\Godot_v4.8-stable_win64.exe\\Godot_v4.8-stable_win64_console.exe",
+      "on_path": false,
+      "version": "4.8.stable.official.6b1d9928d"
+    },
+    "imagemagick": {
+      "available": false,
+      "path": null,
+      "note": "magick not found; C:\\Windows\\system32\\convert.exe is Windows FAT-to-NTFS utility, not ImageMagick."
+    },
+    "ffmpeg": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "ffprobe": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "uv": {
+      "available": false,
+      "path": null
+    },
+    "uvx": {
+      "available": false,
+      "path": null
+    },
+    "python": {
+      "available": true,
+      "path": "C:\\Users\\Neian\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "version": "3.12.10"
+    },
+    "Pillow": {
+      "available": true,
+      "installed": true,
+      "version": "12.1.1"
+    },
+    "numpy": {
+      "available": true,
+      "installed": true,
+      "version": "2.4.2"
+    },
+    "fontTools": {
+      "available": true,
+      "installed": true,
+      "version": "4.61.1"
+    },
+    "node": {
+      "available": true,
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "version": "v24.14.0"
+    },
+    "npx": {
+      "available": true,
+      "path": "C:\\Program Files\\nodejs\\npx.ps1"
+    },
+    "git": {
+      "available": true,
+      "path": "C:\\Program Files\\Git\\cmd\\git.EXE"
+    },
+    "gh": {
+      "available": true,
+      "path": "C:\\Program Files\\GitHub CLI\\gh.EXE"
+    },
+    "keytool": {
+      "available": true,
+      "path": "C:\\Program Files\\Java\\jdk-23\\bin\\keytool.EXE"
+    },
+    "adb": {
+      "available": true,
+      "path": "C:\\Users\\Neian\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "on_path": false
+    },
+    "aseprite": {
+      "available": false,
+      "path": null
+    },
+    "gemini-api": {
+      "available": false,
+      "path": null
+    }
   },
-  "fontTools": {
-    "installed": true,
-    "version": "4.61.1"
+  "env_keys": {
+    "GEMINI_API_KEY": false,
+    "GOOGLE_API_KEY": false,
+    "PIXELLAB_API_TOKEN": false,
+    "NB2LITE_API_KEY": false,
+    "BLENDER_PATH": false
   },
-  "ffmpeg": {
-    "path": null,
-    "version": null,
-    "note": "Not on PATH; build_sfx.py falls back to pure-Python WAV synthesis when ffmpeg is absent."
-  },
-  "blender": {
-    "path": null,
-    "version": null,
-    "note": "Not on PATH; optional for M1+ headless 3D sprite baking."
-  },
-  "git": {
-    "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
-    "version": "2.55.0.windows.5"
-  },
-  "gh": {
-    "path": "C:\\Program Files\\GitHub CLI\\gh.EXE",
-    "version": "2.106.1",
-    "authenticated": true,
-    "account": "sinigangmiks",
-    "repo": "sinigangmiks/dead-weight"
-  },
-  "keytool": {
-    "path": "C:\\Program Files\\Java\\jdk-23\\bin\\keytool.EXE",
-    "available": true
-  },
-  "node": {
-    "path": "C:\\Program Files\\nodejs\\node.EXE",
-    "version": "v24.14.0"
-  },
-  "adb": {
-    "path": null,
-    "version": null,
-    "note": "Not on PATH; needed in M1+ for direct device deploy/logcat."
+  "style_anchor": {
+    "path": "docs/art_style_anchor.png",
+    "existed_on_disk": false,
+    "action": "Synthesizing canonical 16-bit/32-bit arcade pixel-art anchor from docs/ART_BIBLE.md via built-in image-generator (Nano Banana) before generating downstream surfaces."
   }
 }

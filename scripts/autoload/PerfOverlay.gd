@@ -31,7 +31,7 @@ class _SparklineControl extends Control:
 	var sample_count: int = 0
 
 	func _init() -> void:
-		custom_minimum_size = Vector2(248.0, 34.0)
+		custom_minimum_size = Vector2(248.0, 28.0)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
@@ -91,7 +91,7 @@ func _build_ui() -> void:
 	_label = Label.new()
 	_label.name = "PerfLabel"
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_font_size_override("font_size", 12)
+	_label.add_theme_font_size_override("font_size", 11)
 	_label.add_theme_color_override("font_color", Color(0.94, 0.91, 0.84, 1.0))
 	vbox.add_child(_label)
 
@@ -105,14 +105,17 @@ func _build_ui() -> void:
 func _reposition_panel() -> void:
 	if _panel == null:
 		return
-	_panel.anchor_left = 1.0
-	_panel.anchor_right = 1.0
+	# Dock centered cleanly below the top-center timer so it never covers P1/P2 HP/name or REPLAYS/EXIT.
+	var vp_w: float = get_viewport().get_visible_rect().size.x if get_viewport() != null else float(GameProportions.VIEWPORT_W)
+	var extra_drop: float = 56.0 if vp_w < 1100.0 else 0.0
+	_panel.anchor_left = 0.5
+	_panel.anchor_right = 0.5
 	_panel.anchor_top = 0.0
 	_panel.anchor_bottom = 0.0
-	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_panel.offset_top = maxf(GameProportions.SAFE_TOP_MIN_PX, _pad_top)
-	_panel.offset_right = -maxf(8.0, _pad_right)
-	_panel.offset_left = -278.0
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_panel.offset_top = maxf(GameProportions.SAFE_TOP_MIN_PX, _pad_top) + 74.0 + extra_drop
+	_panel.offset_left = -134.0
+	_panel.offset_right = 134.0
 
 
 func apply_safe_area(pad_top: float, pad_right: float = 16.0) -> void:
@@ -198,13 +201,15 @@ func _refresh_text() -> void:
 		var obj_count: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
 		var vram_mb: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0
 		var mem_info: Dictionary = OS.get_memory_info()
-		var free_bytes: float = float(mem_info.get("free", mem_info.get("available", 0)))
-		if free_bytes <= 0.0:
-			free_bytes = float(mem_info.get("available", 0))
-		var free_ram_mb: float = free_bytes / 1048576.0
-		_label.text = "FPS %.0f | 1%% %.0f | %.1f/%.1f ms\nJANK >20:%d >33:%d | %s\nDC %d | OBJ %d | VRAM %.1f MB\nFREE RAM %.0f MB" % [
-			fps, low_1_fps, avg_ms, peak_ms, _jank_20_count, _jank_33_count, AdaptivePerfManager.current_tier,
-			draw_calls, obj_count, vram_mb, free_ram_mb
+		var ram_bytes: float = float(mem_info.get("available", -1.0))
+		var line3: String = "DC %d | OBJ %d | VRAM %.1fMB" % [draw_calls, obj_count, vram_mb]
+		if ram_bytes >= 1048576.0:
+			var free_ram_mb: float = ram_bytes / 1048576.0
+			if free_ram_mb >= 1.0:
+				line3 += "\nRAM %.0f MB FREE" % free_ram_mb
+		_label.text = "FPS %.0f | 1%% %.0f | %.1f/%.1fms | %s\nJANK >20:%d >33:%d\n%s" % [
+			fps, low_1_fps, avg_ms, peak_ms, AdaptivePerfManager.current_tier,
+			_jank_20_count, _jank_33_count, line3
 		]
 	if _graph != null and _mode == MODE_FULL:
 		_graph.points_ms = _samples_ms
